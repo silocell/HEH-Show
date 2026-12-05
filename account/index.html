@@ -98,6 +98,11 @@ dt{color:var(--soft)} dd{margin:0;overflow-wrap:anywhere;font-weight:700;color:v
       <p class="err" id="err" role="alert"></p>
       <p class="small" id="inNote">Have a Chausima Mail inbox? Sign in with your mail address and password.</p>
     </form>
+    <div id="lpBox" style="margin-top:18px;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)">
+      <button class="btn" id="lpBtn" type="button" style="background:none;color:inherit;border:2px solid currentColor">Use my Launchpad account (Microsoft)</button>
+      <p class="small">At school? Sign in with the Microsoft account you use for the Homework Launchpad. You'll get your own Chausima account, linked to it.</p>
+      <p class="err" id="lpErr" role="alert"></p>
+    </div>
   </section>
 
   <section id="home" hidden>
@@ -221,7 +226,39 @@ dt{color:var(--soft)} dd{margin:0;overflow-wrap:anywhere;font-weight:700;color:v
     });
   });
 
-  if (tok) call("/me", {}, true).then(function (j) { if (j.ok) show(j.user); else if (j._status === 401) signOut(); });
+  /* "Use my Launchpad account": Microsoft sign-in through the Launchpad's sign-in service, then Chausima ID checks it
+     and signs you in to your linked Chausima account. The Launchpad sign-in isn't kept on this site afterwards. */
+  var lp = null;
+  try {
+    lp = window.supabase.createClient("https://hehs-live.duckdns.org",
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzkyODMyMjkwLCJleHAiOjIxMDgxOTIyOTB9.7gFhQa5RBwVtiOPLO7Qf2-aVEbkd5xgpLiN1J06Gybo",
+      { auth: { persistSession: true, autoRefreshToken: false, detectSessionInUrl: true, storageKey: "chz-launchpad-signin" } });
+  } catch (e) { lp = null; }
+  $("lpBtn").addEventListener("click", function () {
+    $("lpErr").textContent = "";
+    if (!lp) { $("lpErr").textContent = "Can't reach the Launchpad right now. Check your connection."; return; }
+    this.disabled = true;
+    lp.auth.signInWithOAuth({ provider: "azure", options: { scopes: "email", redirectTo: location.origin + location.pathname + location.search } })
+      .then(function (r) { if (r && r.error) { $("lpBtn").disabled = false; $("lpErr").textContent = r.error.message; } })
+      .catch(function () { $("lpBtn").disabled = false; $("lpErr").textContent = "Couldn't start Microsoft sign-in."; });
+  });
+  function cameBackFromLaunchpad() {
+    return lp.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) return false;
+      return call("/launchpad", { token: s.access_token }).then(function (j) {
+        lp.auth.signOut({ scope: "local" }).catch(function () {});
+        if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+        if (!j.ok) { $("lpErr").textContent = j.reason || "Couldn't sign you in with the Launchpad."; return true; }
+        tok = j.token; try { localStorage.setItem("chz.session", tok); } catch (e) {}
+        show(j.user); return true;
+      });
+    }).catch(function () { return false; });
+  }
+
+  (lp ? cameBackFromLaunchpad() : Promise.resolve(false)).then(function (done) {
+    if (!done && tok) call("/me", {}, true).then(function (j) { if (j.ok) show(j.user); else if (j._status === 401) signOut(); });
+  });
 })();
 </script>
 </body>
