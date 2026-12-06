@@ -83,3 +83,6 @@ body.found footer{display:none}
 .badge svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 body.found .badge{margin:0}
 .hint a{color:var(--c1);font-weight:700}
+/* the Devanagari / Gujarati wordmark */
+.word.script{letter-spacing:0;font-family:"Noto Sans Devanagari","Noto Sans Gujarati",var(--display);font-weight:800;line-height:1.15}
+.intro .word.script .whole{opacity:0;transform:translateY(.25em);animation:rise .5s cubic-bezier(.2,.8,.2,1) .85s forwards}

@@ -20,43 +20,45 @@
     hi: {
       langName: "हिन्दी", language: "भाषा", about: "परिचय", signin: "साइन इन करें", account: "खाता",
       searchWeb: "वेब पर खोजें", search: "खोजें", aiMode: "AI मोड",
-      hint: "नतीजे Chausima सर्च, विकिपीडिया और वीडियो से आते हैं।", safeLink: "बच्चों के लिए सेफ़ सर्च",
+      hint: "नतीजे चौसिमा सर्च, विकिपीडिया और वीडियो से आते हैं।", safeLink: "बच्चों के लिए सेफ़ सर्च",
       explained: "समझाकर जवाब चाहिए?", askAi: "AI मोड में पूछें", searching: "खोज रहे हैं…",
       results: "“{q}” के नतीजे", nothing: "“{q}” के लिए कुछ नहीं मिला। दूसरे शब्द आज़माएँ, या AI मोड में पूछें।",
       fromWeb: "वेब से", videos: "वीडियो", wikipedia: "विकिपीडिया",
-      aboutChausima: "Chausima के बारे में", chausimaAccount: "Chausima खाता", code: "कोड",
-      madeBy: "Chausima Systems, HWL Systems का हिस्सा",
+      aboutChausima: "चौसिमा के बारे में", chausimaAccount: "चौसिमा खाता", code: "कोड",
+      madeBy: "चौसिमा सिस्टम्स, एचडब्ल्यूएल सिस्टम्स का हिस्सा",
       safeTitle: "सेफ़ सर्च", searchSafely: "सुरक्षित रूप से खोजें",
       safeHint: "नतीजे सिर्फ़ उन वेबसाइटों से आते हैं जिन्हें हमने बच्चों के लिए जाँचा है: पढ़ाई की साइटें, संग्रहालय और भी बहुत कुछ।",
-      backOpen: "Chausima सर्च पर वापस", apps: "Chausima ऐप्स"
+      backOpen: "चौसिमा सर्च पर वापस", apps: "चौसिमा ऐप्स"
     },
     gu: {
       langName: "ગુજરાતી", language: "ભાષા", about: "અમારા વિશે", signin: "સાઇન ઇન કરો", account: "એકાઉન્ટ",
       searchWeb: "વેબ પર શોધો", search: "શોધો", aiMode: "AI મોડ",
-      hint: "પરિણામો Chausima સર્ચ, વિકિપીડિયા અને વીડિયોમાંથી આવે છે.", safeLink: "બાળકો માટે સેફ સર્ચ",
+      hint: "પરિણામો ચૌસિમા સર્ચ, વિકિપીડિયા અને વીડિયોમાંથી આવે છે.", safeLink: "બાળકો માટે સેફ સર્ચ",
       explained: "સમજાવેલો જવાબ જોઈએ છે?", askAi: "AI મોડમાં પૂછો", searching: "શોધી રહ્યા છીએ…",
       results: "“{q}” માટેનાં પરિણામો", nothing: "“{q}” માટે કંઈ મળ્યું નહીં. બીજા શબ્દો અજમાવો, અથવા AI મોડમાં પૂછો.",
       fromWeb: "વેબ પરથી", videos: "વીડિયો", wikipedia: "વિકિપીડિયા",
-      aboutChausima: "Chausima વિશે", chausimaAccount: "Chausima એકાઉન્ટ", code: "કોડ",
-      madeBy: "Chausima Systems, HWL Systemsનો ભાગ",
+      aboutChausima: "ચૌસિમા વિશે", chausimaAccount: "ચૌસિમા એકાઉન્ટ", code: "કોડ",
+      madeBy: "ચૌસિમા સિસ્ટમ્સ, એચડબલ્યુએલ સિસ્ટમ્સનો ભાગ",
       safeTitle: "સેફ સર્ચ", searchSafely: "સુરક્ષિત રીતે શોધો",
       safeHint: "પરિણામો ફક્ત એવી વેબસાઇટ્સમાંથી આવે છે જે અમે બાળકો માટે તપાસી છે: ભણતરની સાઇટ્સ, મ્યુઝિયમ અને ઘણું બધું.",
-      backOpen: "Chausima સર્ચ પર પાછા જાઓ", apps: "Chausima ઍપ્સ"
+      backOpen: "ચૌસિમા સર્ચ પર પાછા જાઓ", apps: "ચૌસિમા ઍપ્સ"
     },
     bho: {
       langName: "भोजपुरी", language: "भाषा", about: "परिचय", signin: "साइन इन करीं", account: "खाता",
       searchWeb: "वेब पर खोजीं", search: "खोजीं", aiMode: "AI मोड",
-      hint: "नतीजा Chausima सर्च, विकिपीडिया आ वीडियो से आवेला।", safeLink: "लइकन खातिर सेफ़ सर्च",
+      hint: "नतीजा चौसिमा सर्च, विकिपीडिया आ वीडियो से आवेला।", safeLink: "लइकन खातिर सेफ़ सर्च",
       explained: "समझा के जवाब चाहीं?", askAi: "AI मोड में पूछीं", searching: "खोजल जा रहल बा…",
       results: "“{q}” के नतीजा", nothing: "“{q}” खातिर कुछ ना मिलल। दोसर शब्द आजमाईं, भा AI मोड में पूछीं।",
       fromWeb: "वेब से", videos: "वीडियो", wikipedia: "विकिपीडिया",
-      aboutChausima: "Chausima के बारे में", chausimaAccount: "Chausima खाता", code: "कोड",
-      madeBy: "Chausima Systems, HWL Systems के हिस्सा",
+      aboutChausima: "चौसिमा के बारे में", chausimaAccount: "चौसिमा खाता", code: "कोड",
+      madeBy: "चौसिमा सिस्टम्स, एचडब्ल्यूएल सिस्टम्स के हिस्सा",
       safeTitle: "सेफ़ सर्च", searchSafely: "सुरक्षित तरीका से खोजीं",
       safeHint: "नतीजा खाली ओह वेबसाइटन से आवेला जेकरा के हमनी के लइकन खातिर जाँचले बानी: पढ़ाई के साइट, संग्रहालय आ बहुत कुछ।",
-      backOpen: "Chausima सर्च पर लवटीं", apps: "Chausima ऐप्स"
+      backOpen: "चौसिमा सर्च पर लवटीं", apps: "चौसिमा ऐप्स"
     }
   };
+  // The name in each script (the logo's wordmark and the page title)
+  var NAME = { en: "chausima", hi: "चौसिमा", bho: "चौसिमा", gu: "ચૌસિમા" };
   // Which Wikipedia to search for each language (Bhojpuri Wikipedia's code is "bh")
   var WIKI = { en: "en", hi: "hi", gu: "gu", bho: "bh" };
 
@@ -84,6 +86,14 @@
     root.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
     root.querySelectorAll("[data-tp]").forEach(function (el) { el.placeholder = t(el.getAttribute("data-tp")); });
     root.querySelectorAll("[data-ta]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-ta"))); });
+    // the wordmark: English keeps its letter-by-letter animation; Devanagari and Gujarati are one word
+    // (their letters join, so they can't be split)
+    root.querySelectorAll(".word").forEach(function (w) {
+      if (!w.dataset.latin) w.dataset.latin = w.innerHTML;
+      if (lang === "en") { w.innerHTML = w.dataset.latin; w.classList.remove("script"); }
+      else { w.innerHTML = '<span class="whole">' + NAME[lang] + "</span>"; w.classList.add("script"); }
+      w.setAttribute("aria-label", NAME[lang] || NAME.en);
+    });
   }
   function set(l) {
     if (!S[l]) return;
@@ -107,7 +117,7 @@
       box.appendChild(sel);
     });
   }
-  window.ChzLang = { t: t, apply: apply, set: set, get lang() { return lang; }, wiki: function () { return WIKI[lang] || "en"; } };
+  window.ChzLang = { name: function () { return NAME[lang] || NAME.en; }, t: t, apply: apply, set: set, get lang() { return lang; }, wiki: function () { return WIKI[lang] || "en"; } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { pickers(); apply(); });
   else { pickers(); apply(); }
 })();

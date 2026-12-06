@@ -6,6 +6,7 @@
   var body = document.body, SAFE_MODE = body.getAttribute("data-mode") === "safe";
   var T = function (k, v) { return window.ChzLang ? ChzLang.t(k, v) : k; };
   var API = "https://auth.chausima.com";
+  function brand() { return window.ChzLang && ChzLang.lang !== "en" ? ChzLang.name() : "Chausima"; }
 
   /* Safe Search keeps a result only when its address is on this list (a site, or a part of one) */
   var SAFE = ["bbc.co.uk/bitesize", "bbc.co.uk/newsround", "bbc.co.uk/teach", "britannica.com", "britishmuseum.org", "cam.ac.uk", "chausima.com", "chemguide.co.uk", "civilinitiatives.org", "codecademy.com/resources", "coolgeography.co.uk", "corbettmaths.com", "developer.mozilla.org/en-US", "docs.python.org/3", "dogonews.com", "ducksters.com", "en.scratch-wiki.info", "esa.int/kids", "gov.uk", "gutenberg.org", "historic-uk.com", "historyextra.com", "internetgeography.net", "khanacademy.org", "kiddle.co", "kids.kiddle.co", "kids.nationalgeographic.com", "mathsgenie.co.uk", "mathsisfun.com", "metmuseum.org", "metoffice.gov.uk/weather", "mrbartonmaths.com", "nasa.gov", "nasa.gov/learning-resources", "natgeokids.com/uk", "nationalgallery.org.uk", "nationalgeographic.com", "nhm.ac.uk", "nhm.ac.uk/discover", "nhs.uk", "ox.ac.uk", "parliament.uk/education", "physicsandmathstutor.com", "physicsclassroom.com", "revisionworld.com", "rmg.co.uk", "rmg.co.uk/stories", "rspb.org.uk", "s-cool.co.uk", "savemyexams.com", "sciencekids.co.nz", "sciencemuseum.org.uk", "scratch.mit.edu/ideas", "simple.wikipedia.org", "spaceplace.nasa.gov", "tate.org.uk/kids", "tutor2u.net", "un.org/en", "w3schools.com", "who.int", "worldbank.org/en", "wwf.org.uk"];
@@ -56,7 +57,7 @@
   function search(q) {
     current = q;
     body.classList.add("found"); body.classList.remove("intro");
-    document.title = q + " - " + (SAFE_MODE ? T("safeTitle") + " - Chausima" : "Chausima");
+    document.title = q + " - " + (SAFE_MODE ? T("safeTitle") + " - " + brand() : brand());
     var res = $("res");
     res.innerHTML = '<div class="aibox"><p>' + esc(T("explained")) + '</p><a class="ai" style="text-decoration:none" href="' + esc(aiUrl(q)) + '">✨ ' + esc(T("askAi")) + '</a></div><p class="rh">' + esc(T("searching")) + '</p><div id="rw"></div><div id="rv"></div><div id="rk"></div>';
     var found = 0, done = 0;
@@ -103,7 +104,7 @@
   $("ai").addEventListener("click", function () { location.href = aiUrl($("q").value.trim()); });
   function fromUrl() {
     var q = new URLSearchParams(location.search).get("q");
-    if (q) { $("q").value = q; search(q); } else { current = ""; body.classList.remove("found"); $("res").innerHTML = ""; document.title = SAFE_MODE ? T("safeTitle") + " - Chausima" : "Chausima"; }
+    if (q) { $("q").value = q; search(q); } else { current = ""; body.classList.remove("found"); $("res").innerHTML = ""; document.title = SAFE_MODE ? T("safeTitle") + " - " + brand() : brand(); }
   }
   addEventListener("popstate", fromUrl);
   document.addEventListener("chz-lang", function () { drawApps(); if (current) search(current); else fromUrl(); });
