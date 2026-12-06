@@ -1,0 +1,111 @@
+/* Chausima Search, shared by chausima.com (open search, for everyone) and chausima.com/s-web (Safe Search:
+   only results from websites checked for children). <body data-mode="open|safe">. Needs lang.js first. */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var body = document.body, SAFE_MODE = body.getAttribute("data-mode") === "safe";
+  var T = function (k, v) { return window.ChzLang ? ChzLang.t(k, v) : k; };
+  var API = "https://auth.chausima.com";
+
+  /* Safe Search keeps a result only when its address is on this list (a site, or a part of one) */
+  var SAFE = ["bbc.co.uk/bitesize", "bbc.co.uk/newsround", "bbc.co.uk/teach", "britannica.com", "britishmuseum.org", "cam.ac.uk", "chausima.com", "chemguide.co.uk", "civilinitiatives.org", "codecademy.com/resources", "coolgeography.co.uk", "corbettmaths.com", "developer.mozilla.org/en-US", "docs.python.org/3", "dogonews.com", "ducksters.com", "en.scratch-wiki.info", "esa.int/kids", "gov.uk", "gutenberg.org", "historic-uk.com", "historyextra.com", "internetgeography.net", "khanacademy.org", "kiddle.co", "kids.kiddle.co", "kids.nationalgeographic.com", "mathsgenie.co.uk", "mathsisfun.com", "metmuseum.org", "metoffice.gov.uk/weather", "mrbartonmaths.com", "nasa.gov", "nasa.gov/learning-resources", "natgeokids.com/uk", "nationalgallery.org.uk", "nationalgeographic.com", "nhm.ac.uk", "nhm.ac.uk/discover", "nhs.uk", "ox.ac.uk", "parliament.uk/education", "physicsandmathstutor.com", "physicsclassroom.com", "revisionworld.com", "rmg.co.uk", "rmg.co.uk/stories", "rspb.org.uk", "s-cool.co.uk", "savemyexams.com", "sciencekids.co.nz", "sciencemuseum.org.uk", "scratch.mit.edu/ideas", "simple.wikipedia.org", "spaceplace.nasa.gov", "tate.org.uk/kids", "tutor2u.net", "un.org/en", "w3schools.com", "who.int", "worldbank.org/en", "wwf.org.uk"];
+  function safeUrl(u) {
+    try {
+      var x = new URL(u), h = x.hostname.replace(/^www\./, ""), p = x.pathname;
+      return SAFE.some(function (s) {
+        var i = s.indexOf("/"), d = i < 0 ? s : s.slice(0, i), path = i < 0 ? "" : s.slice(i);
+        return (h === d || h.slice(-d.length - 1) === "." + d) && (!path || p.indexOf(path) === 0);
+      });
+    } catch (e) { return false; }
+  }
+
+  var APPS = [
+    ["Mail", "https://mail.chausima.com/", "#c8312b", '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4.5 7l7.5 6 7.5-6"/>'],
+    ["Suite", "https://suite.chausima.com/", "#1f8a55", '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15h6M9.5 18h4"/>'],
+    ["Design", "https://design.chausima.com/", "#7a4fd8", '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.8-1.8 0-1.2-1-1.6-1-2.6 0-1 .8-1.6 1.8-1.6h2.1a3.8 3.8 0 0 0 3.8-3.8C20.5 6.9 16.7 3.5 12 3.5z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/>'],
+    ["HWL AI", "https://hwlai.civilinitiatives.org/", "#3a3f8f", '<path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z"/>'],
+    ["Send", "https://send.chausima.com/", "#1f4fd8", '<path d="M4 12l15.5-7.5L16 20l-4-6z"/><path d="M12 14l7.5-9.5"/>'],
+    ["Board", "https://board.chausima.com/", "#e0552b", '<rect x="3.5" y="4.5" width="17" height="12" rx="1.5"/><path d="M7 13l3-3 2.5 2L16 8.5M9 20l3-3.5 3 3.5"/>'],
+    ["CTube", "/ctube/", "#d23b3b", '<rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>'],
+    ["HWL Browser", "https://net.chausima.com/", "#d9408f", '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5S14.5 17.9 12 20.5C9.5 17.9 8.4 15.1 8.4 12S9.5 6.1 12 3.5z"/>'],
+    ["Launchpad", "https://civilinitiatives.org/", "#17245c", '<path d="M12 3c3 2.5 4 6 3.6 9.5H8.4C8 9 9 5.5 12 3z"/><path d="M8.6 12.5L6 16l3-.8M15.4 12.5L18 16l-3-.8"/>'],
+    ["@account", "/account/", "#1f3a93", '<circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.2-3.4 4-5 7-5s5.8 1.6 7 5"/>']
+  ];
+  function drawApps() {
+    var nav = $("apps"); if (!nav) return;
+    nav.innerHTML = APPS.map(function (a) {
+      var name = a[0].charAt(0) === "@" ? T(a[0].slice(1)) : a[0];
+      return '<a href="' + a[1] + '"><i style="background:' + a[2] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + a[3] + "</svg></i>" + esc(name) + "</a>";
+    }).join("");
+  }
+
+  /* signed in with a Chausima Account? show their name */
+  var tok = null; try { tok = localStorage.getItem("chz.session"); } catch (e) {}
+  if (tok) fetch(API + "/chausima-id/me", { method: "POST", headers: { Authorization: "Chausima " + tok, "content-type": "application/json" }, body: "{}" })
+    .then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) return; var w = $("who"), n = j.user.name || j.user.username;
+      w.className = "who"; w.removeAttribute("data-t"); w.innerHTML = "<i></i>"; w.firstChild.textContent = n.charAt(0).toUpperCase(); w.appendChild(document.createTextNode(n.split(" ")[0]));
+    }).catch(function () {});
+
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function strip(h) { var d = document.createElement("div"); d.innerHTML = String(h || ""); return d.textContent; }
+  function aiUrl(q) { return "https://hwlai.civilinitiatives.org/" + (q ? "#q=" + encodeURIComponent(q.slice(0, 500)) : ""); }
+  var home = SAFE_MODE ? "/s-web/" : "/";
+  var current = "";
+
+  function search(q) {
+    current = q;
+    body.classList.add("found"); body.classList.remove("intro");
+    document.title = q + " - " + (SAFE_MODE ? T("safeTitle") + " - Chausima" : "Chausima");
+    var res = $("res");
+    res.innerHTML = '<div class="aibox"><p>' + esc(T("explained")) + '</p><a class="ai" style="text-decoration:none" href="' + esc(aiUrl(q)) + '">✨ ' + esc(T("askAi")) + '</a></div><p class="rh">' + esc(T("searching")) + '</p><div id="rw"></div><div id="rv"></div><div id="rk"></div>';
+    var found = 0, done = 0;
+    function fin() { if (++done < 3 || q !== current) return; res.querySelector(".rh").textContent = found ? T("results", { q: q }) : T("nothing", { q: q }); }
+    function sec(id, name) { var s = $(id); s.innerHTML = '<p class="sec">' + esc(name) + "</p>"; return s; }
+    function hit(s, title, url, shown, about) { found++; var a = document.createElement("a"); a.className = "hit"; a.href = url;
+      a.innerHTML = "<b>" + esc(title) + "</b><small>" + esc(shown) + "</small><span>" + esc(about) + "</span>"; s.appendChild(a); }
+    // the web: our own index (Safe Search asks for more and keeps only checked sites)
+    fetch(API + "/search/v1?query=" + encodeURIComponent(q) + "&maximumRecords=" + (SAFE_MODE ? 60 : 12)).then(function (r) { return r.json(); }).then(function (j) {
+      if (q !== current) return;
+      var items = ((j.channels || [])[0] || {}).items || [];
+      if (SAFE_MODE) items = items.filter(function (it) { return safeUrl(it.link); }).slice(0, 10);
+      if (items.length) { var s = sec("rw", T("fromWeb")); items.forEach(function (it) { var sh = it.link.replace(/^https?:\/\//, "").slice(0, 70); hit(s, strip(it.title) || sh, it.link, sh, strip(it.description).slice(0, 200)); }); }
+    }).catch(function () {}).then(fin);
+    // videos: CTube's list of channels
+    fetch("/ctube/feed.json").then(function (r) { return r.json(); }).then(function (f) {
+      if (q !== current) return;
+      var words = q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 2; }), ch = {};
+      (f.channels || []).forEach(function (c) { ch[c.id] = c.name; });
+      var v = (f.videos || []).map(function (x) { var t = (x.t + " " + x.d).toLowerCase(), sc = 0; words.forEach(function (w) { if (t.indexOf(w) >= 0) sc += x.t.toLowerCase().indexOf(w) >= 0 ? 3 : 1; }); return [sc, x]; })
+        .filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 4);
+      if (v.length) { var s = sec("rv", T("videos")); v.forEach(function (x) { hit(s, "▶ " + x[1].t, "https://www.youtube-nocookie.com/embed/" + x[1].id, (ch[x[1].c] || "YouTube") + " · YouTube", (x[1].d || "").slice(0, 140)); }); }
+    }).catch(function () {}).then(fin);
+    // Wikipedia in the chosen language (Safe Search in English uses Simple English Wikipedia)
+    var w = window.ChzLang ? ChzLang.wiki() : "en";
+    if (SAFE_MODE && w === "en") w = "simple";
+    wiki(w, q).then(function (h) { return h.length >= 2 || w === "en" || w === "simple" ? [w, h] : wiki("en", q).then(function (e) { return [e.length ? "en" : w, e.length ? e : h]; }); })
+      .then(function (r) {
+        if (q !== current) return;
+        var lw = r[0], h = r[1];
+        if (h.length) { var s = sec("rk", T("wikipedia")); h.forEach(function (x) { var path = encodeURIComponent(x.title.replace(/ /g, "_")); hit(s, x.title, "https://" + lw + ".m.wikipedia.org/wiki/" + path, lw + ".wikipedia.org/wiki/" + x.title.replace(/ /g, "_"), strip(x.snippet) + "…"); }); }
+      }).catch(function () {}).then(fin);
+  }
+  function wiki(w, q) {
+    return fetch("https://" + w + ".wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=6&srsearch=" + encodeURIComponent(q))
+      .then(function (r) { return r.json(); }).then(function (j) { return (j.query && j.query.search) || []; }).catch(function () { return []; });
+  }
+
+  $("sb").addEventListener("submit", function (e) {
+    e.preventDefault(); var q = $("q").value.trim(); if (!q) return;
+    try { history.pushState(null, "", home + "?q=" + encodeURIComponent(q)); } catch (x) {}
+    search(q);
+  });
+  $("ai").addEventListener("click", function () { location.href = aiUrl($("q").value.trim()); });
+  function fromUrl() {
+    var q = new URLSearchParams(location.search).get("q");
+    if (q) { $("q").value = q; search(q); } else { current = ""; body.classList.remove("found"); $("res").innerHTML = ""; document.title = SAFE_MODE ? T("safeTitle") + " - Chausima" : "Chausima"; }
+  }
+  addEventListener("popstate", fromUrl);
+  document.addEventListener("chz-lang", function () { drawApps(); if (current) search(current); else fromUrl(); });
+  drawApps(); fromUrl();
+})();
