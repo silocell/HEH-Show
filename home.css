@@ -86,3 +86,12 @@ body.found .badge{margin:0}
 /* the Devanagari / Gujarati wordmark */
 .word.script{letter-spacing:0;font-family:"Noto Sans Devanagari","Noto Sans Gujarati",var(--display);font-weight:800;line-height:1.15}
 .intro .word.script .whole{opacity:0;transform:translateY(.25em);animation:rise .5s cubic-bezier(.2,.8,.2,1) .85s forwards}
+/* add a website */
+.hit.gohit b{font-size:1.15rem}
+.addbox{margin:10px 0 18px;padding:16px 18px;border:1.5px solid var(--line);border-radius:16px;background:var(--well)}
+.addbox b{display:block;font-family:var(--display);font-size:1.05rem}
+.addbox p{margin:4px 0 10px;color:var(--soft)}
+.addbox div{display:flex;gap:8px;flex-wrap:wrap}
+.addbox input{flex:1;min-width:180px;font:inherit;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text)}
+.addbox button{font:inherit;font-weight:700;padding:10px 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);cursor:pointer}
+.addbox .msg{margin:8px 0 0;font-weight:700;color:var(--text)}

@@ -61,6 +61,13 @@
     var res = $("res");
     res.innerHTML = '<div class="aibox"><p>' + esc(T("explained")) + '</p><a class="ai" style="text-decoration:none" href="' + esc(aiUrl(q)) + '">✨ ' + esc(T("askAi")) + '</a></div><p class="rh">' + esc(T("searching")) + '</p><div id="rw"></div><div id="rv"></div><div id="rk"></div>';
     var found = 0, done = 0;
+    var site = !SAFE_MODE && siteOf(q);
+    if (site) {
+      var go = document.createElement("a"); go.className = "hit gohit"; found++; go.href = "https://" + site + "/";
+      go.innerHTML = "<b>" + esc(T("goTo", { h: site })) + "</b><small>https://" + esc(site) + "/</small>";
+      res.insertBefore(go, $("rw"));
+      addSite(site);
+    }
     function fin() { if (++done < 3 || q !== current) return; res.querySelector(".rh").textContent = found ? T("results", { q: q }) : T("nothing", { q: q }); }
     function sec(id, name) { var s = $(id); s.innerHTML = '<p class="sec">' + esc(name) + "</p>"; return s; }
     function hit(s, title, url, shown, about) { found++; var a = document.createElement("a"); a.className = "hit"; a.href = url;
@@ -71,6 +78,7 @@
       var items = ((j.channels || [])[0] || {}).items || [];
       if (SAFE_MODE) items = items.filter(function (it) { return safeUrl(it.link); }).slice(0, 10);
       if (items.length) { var s = sec("rw", T("fromWeb")); items.forEach(function (it) { var sh = it.link.replace(/^https?:\/\//, "").slice(0, 70); hit(s, strip(it.title) || sh, it.link, sh, strip(it.description).slice(0, 200)); }); }
+      else if (!SAFE_MODE && !site) addBox();
     }).catch(function () {}).then(fin);
     // videos: CTube's list of channels
     fetch("/ctube/feed.json").then(function (r) { return r.json(); }).then(function (f) {
@@ -90,6 +98,35 @@
         var lw = r[0], h = r[1];
         if (h.length) { var s = sec("rk", T("wikipedia")); h.forEach(function (x) { var path = encodeURIComponent(x.title.replace(/ /g, "_")); hit(s, x.title, "https://" + lw + ".m.wikipedia.org/wiki/" + path, lw + ".wikipedia.org/wiki/" + x.title.replace(/ /g, "_"), strip(x.snippet) + "…"); }); }
       }).catch(function () {}).then(fin);
+  }
+  /* "flipkart.com", "https://www.bbc.co.uk/news" -> the site's name; anything else -> null */
+  function siteOf(q) {
+    if (/\s/.test(q) || q.indexOf(".") < 0) return null;
+    try {
+      var u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(q) ? q : "https://" + q);
+      var h = u.hostname.toLowerCase();
+      return /^([a-z0-9\u0900-\u0aff-]+\.)+([a-z]{2,24}|xn--[a-z0-9-]+|[\u0900-\u0aff]+)$/.test(h) ? h.replace(/^www\./, "www.") : null;
+    } catch (e) { return null; }
+  }
+  /* ask Chausima Search to read a website (it's crawled within hours) */
+  function addSite(h, done) {
+    return fetch(API + "/search/v1/add", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: h }) })
+      .then(function (r) { return r.json(); }).then(function (j) { if (done) done(j); }).catch(function () { if (done) done({ ok: false, error: "network" }); });
+  }
+  function addBox() {
+    var box = document.createElement("form"); box.className = "addbox";
+    box.innerHTML = "<b>" + esc(T("addTitle")) + "</b><p>" + esc(T("addHint")) + '</p><div><input type="text" inputmode="url" autocomplete="off" placeholder="' + esc(T("addPh")) + '" aria-label="' + esc(T("addTitle")) + '"><button type="submit">' + esc(T("addBtn")) + '</button></div><p class="msg" aria-live="polite"></p>';
+    box.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = box.querySelector("input").value.trim(), msg = box.querySelector(".msg");
+      var h = siteOf(v); if (!h) { msg.textContent = T("addFail", { e: v || "?" }); return; }
+      box.querySelector("button").disabled = true;
+      addSite(h, function (j) {
+        box.querySelector("button").disabled = false;
+        msg.textContent = j.ok ? T("added", { h: j.host || h }) : T("addFail", { e: j.error || "?" });
+      });
+    });
+    $("rw").appendChild(box);
   }
   function wiki(w, q) {
     return fetch("https://" + w + ".wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=6&srsearch=" + encodeURIComponent(q))

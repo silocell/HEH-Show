@@ -15,6 +15,7 @@
       madeBy: "Chausima Systems, part of HWL Systems",
       safeTitle: "Safe Search", searchSafely: "Search safely",
       safeHint: "Results only come from websites we've checked for children: learning sites, museums and more.",
+      goTo: "Go to {h}", addTitle: "Know a website about this?", addHint: "Add it, and Chausima Search will read it within a few hours.", addBtn: "Add website", addPh: "example.com", added: "Thanks! {h} will show up in Chausima Search within a few hours.", addFail: "That website couldn't be added: {e}",
       backOpen: "Back to Chausima Search", apps: "Chausima apps"
     },
     hi: {
@@ -28,6 +29,7 @@
       madeBy: "चौसिमा सिस्टम्स, एचडब्ल्यूएल सिस्टम्स का हिस्सा",
       safeTitle: "सेफ़ सर्च", searchSafely: "सुरक्षित रूप से खोजें",
       safeHint: "नतीजे सिर्फ़ उन वेबसाइटों से आते हैं जिन्हें हमने बच्चों के लिए जाँचा है: पढ़ाई की साइटें, संग्रहालय और भी बहुत कुछ।",
+      goTo: "{h} पर जाएँ", addTitle: "इसके बारे में कोई वेबसाइट पता है?", addHint: "उसे जोड़ें, चौसिमा सर्च कुछ घंटों में उसे पढ़ लेगा।", addBtn: "वेबसाइट जोड़ें", addPh: "example.com", added: "धन्यवाद! {h} कुछ घंटों में चौसिमा सर्च में दिखने लगेगी।", addFail: "यह वेबसाइट नहीं जुड़ पाई: {e}",
       backOpen: "चौसिमा सर्च पर वापस", apps: "चौसिमा ऐप्स"
     },
     gu: {
@@ -41,6 +43,7 @@
       madeBy: "ચૌસિમા સિસ્ટમ્સ, એચડબલ્યુએલ સિસ્ટમ્સનો ભાગ",
       safeTitle: "સેફ સર્ચ", searchSafely: "સુરક્ષિત રીતે શોધો",
       safeHint: "પરિણામો ફક્ત એવી વેબસાઇટ્સમાંથી આવે છે જે અમે બાળકો માટે તપાસી છે: ભણતરની સાઇટ્સ, મ્યુઝિયમ અને ઘણું બધું.",
+      goTo: "{h} પર જાઓ", addTitle: "આ વિશે કોઈ વેબસાઇટ ખબર છે?", addHint: "તેને ઉમેરો, ચૌસિમા સર્ચ થોડા કલાકોમાં તેને વાંચી લેશે.", addBtn: "વેબસાઇટ ઉમેરો", addPh: "example.com", added: "આભાર! {h} થોડા કલાકોમાં ચૌસિમા સર્ચમાં દેખાશે.", addFail: "આ વેબસાઇટ ઉમેરી શકાઈ નહીં: {e}",
       backOpen: "ચૌસિમા સર્ચ પર પાછા જાઓ", apps: "ચૌસિમા ઍપ્સ"
     },
     bho: {
@@ -54,6 +57,7 @@
       madeBy: "चौसिमा सिस्टम्स, एचडब्ल्यूएल सिस्टम्स के हिस्सा",
       safeTitle: "सेफ़ सर्च", searchSafely: "सुरक्षित तरीका से खोजीं",
       safeHint: "नतीजा खाली ओह वेबसाइटन से आवेला जेकरा के हमनी के लइकन खातिर जाँचले बानी: पढ़ाई के साइट, संग्रहालय आ बहुत कुछ।",
+      goTo: "{h} पर जाईं", addTitle: "एकरा बारे में कवनो वेबसाइट मालूम बा?", addHint: "ओकरा के जोड़ीं, चौसिमा सर्च कुछ घंटा में ओकरा के पढ़ ली।", addBtn: "वेबसाइट जोड़ीं", addPh: "example.com", added: "धन्यवाद! {h} कुछ घंटा में चौसिमा सर्च में लउके लागी।", addFail: "ई वेबसाइट ना जुड़ पावल: {e}",
       backOpen: "चौसिमा सर्च पर लवटीं", apps: "चौसिमा ऐप्स"
     }
   };
