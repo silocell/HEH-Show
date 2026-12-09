@@ -106,6 +106,7 @@ a{color:#9fc0ff}
 </main>
 <script>
 (function () {
+  function when(t) { var d = new Date(t); return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + (d.toDateString() === new Date().toDateString() ? "" : " tomorrow"); }
   var dl = document.getElementById("dl"), info = document.getElementById("dlinfo"), meta = document.getElementById("meta");
   function gb(n) { return (n / 1073741824).toFixed(1) + " GB"; }
   fetch("https://auth.chausima.com/sk-os/status.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
@@ -114,7 +115,7 @@ a{color:#9fc0ff}
       info.textContent = "Version " + s.version + " \u00b7 64-bit PC \u00b7 " + gb(s.size);
       meta.textContent = "Built " + (s.built || "") + (s.sha256 ? " \u00b7 SHA-256 " + s.sha256 : "") + (s.state === "building" ? " \u00b7 a new version is being built" : "");
     } else if (s.state === "building") {
-      info.textContent = "The first version is being built right now - check back in a few hours (" + (s.stage || "working") + ")";
+      info.textContent = "Being built right now" + (s.eta ? " - ready around " + when(s.eta) : "") + " (" + (s.stage || "working") + ")";
     } else if (s.state === "failed") {
       info.textContent = "Not available yet - the build hit a problem and is being fixed";
     } else { info.textContent = "Coming soon"; }

@@ -94,12 +94,13 @@ ol{text-align:left}</style>
 </main>
 <script>
 (function () {
+  function when(t) { var d = new Date(t); return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + (d.toDateString() === new Date().toDateString() ? "" : " tomorrow"); }
   var BASE = "https://auth.chausima.com/sk-os/";
   var $ = function (id) { return document.getElementById(id); };
   fetch(BASE + "status.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
     if (!s.iso) {
       $("head").textContent = s.state === "building" ? "SK OS is still being built" : "SK OS isn't ready yet";
-      $("sub").textContent = s.state === "building" ? "The first version is being made right now (" + (s.stage || "working") + "). Please come back in a few hours." : "Please come back soon.";
+      $("sub").textContent = s.state === "building" ? "It's being made right now (" + (s.stage || "working") + ")" + (s.eta ? " and should be ready around " + when(s.eta) : "") + ". Please come back then." : "Please come back soon.";
       $("bar").hidden = true; $("manual").hidden = true; return;
     }
     var url = BASE + s.iso;
