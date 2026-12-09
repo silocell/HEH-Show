@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SK OS - download</title>
+<meta name="description" content="SK OS: a free FlowOS alternative. Linux with a Windows-style desktop that runs apps from Windows, Android, Mac and Linux, and Windows games with Proton.">
+<meta name="theme-color" content="#1c2a6b">
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+:root{--bg:#0a0f2c;--bg2:#1c2a6b;--card:#141a3c;--line:#ffffff1f;--text:#eef1ff;--soft:#b8c2e8;--accent:#4c8dff;--yellow:#ffd166;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--text);
+  background:radial-gradient(1200px 700px at 75% 10%,#3a6ff055,transparent),linear-gradient(180deg,var(--bg2),var(--bg) 60%)}
+main{max-width:980px;margin:0 auto;padding:40px 20px 60px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.logo{width:170px;height:170px;filter:drop-shadow(0 12px 30px #0008)}
+h1{font-size:64px;line-height:1;margin:0 0 10px;letter-spacing:-1px}
+.lead{font-size:21px;color:var(--soft);margin:0 0 22px;max-width:620px}
+.dl{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--accent);color:#fff;text-decoration:none;
+  padding:14px 24px;border-radius:14px;font-weight:800;font-size:20px;box-shadow:0 8px 24px #4c8dff55}
+.dl small{font-weight:500;font-size:14px;opacity:.9}
+.dl[aria-disabled=true]{background:#5d6580;box-shadow:none;pointer-events:none}
+.meta{color:var(--soft);font-size:14px;margin-top:10px;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:38px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+h2{font-size:28px;margin:40px 0 12px}
+ol li,ul li{margin:6px 0;color:var(--soft)} ol li b,ul li b{color:var(--text)}
+code{background:#ffffff14;padding:1px 6px;border-radius:6px;font-size:14px}
+a{color:#9fc0ff}
+.small{font-size:14px;color:var(--soft)}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.logo{width:110px;height:110px;order:-1}h1{font-size:46px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div>
+    <h1>SK OS</h1>
+    <p class="lead">A free FlowOS alternative: Linux with a Windows-style desktop that runs apps from every system - and Windows games, like SteamOS.</p>
+    <a class="dl" id="dl" href="https://auth.chausima.com/sk-os/sk-os-latest-amd64.iso" aria-disabled="true">Download SK OS <small id="dlinfo">checking...</small></a>
+    <div class="meta" id="meta"></div>
+  </div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="logo" role="img" aria-label="SK OS" viewBox="0 0 512 512">
+<rect x="16" y="16" width="480" height="480" rx="110" fill="#1c2a6b"/>
+<g transform="translate(96 40) scale(0.8)">
+<g>
+  <!-- shadow -->
+  <ellipse cx="200" cy="452" rx="120" ry="14" fill="#0b1030" opacity="0.14"/>
+  <g transform="translate(0 0)">
+  <!-- ears -->
+  <path d="M146 150C120 90 112 30 134 14c22-14 46 30 52 120z" fill="#1c2a6b" stroke="#0b1030" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M146 136C132 92 128 52 138 40c10-8 26 26 30 92z" fill="#f4a7b9"/>
+  <path d="M254 150c26-60 34-120 12-136-22-14-46 30-52 120z" fill="#1c2a6b" stroke="#0b1030" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M254 136c14-44 18-84 8-96-10-8-26 26-30 92z" fill="#f4a7b9"/>
+  <!-- body: dark back, white front -->
+  <path d="M200 130c-90 0-138 80-138 170 0 92 58 146 138 146s138-54 138-146c0-90-48-170-138-170z" fill="#1c2a6b" stroke="#0b1030" stroke-width="6"/>
+  <path d="M200 176c-56 0-92 56-92 132 0 78 40 124 92 124s92-46 92-124c0-76-36-132-92-132z" fill="#ffffff"/>
+  <path d="M200 176c-56 0-92 56-92 132 0 22 4 42 10 58 8-60 40-120 82-120s74 60 82 120c6-16 10-36 10-58 0-76-36-132-92-132z" fill="#e9ecf5" opacity="0.6"/>
+  <!-- arms (paws held in front) -->
+  <path d="M120 300c-6 30 10 54 34 52 16-2 18-22 6-36-12-14-26-26-40-16z" fill="#1c2a6b" stroke="#0b1030" stroke-width="5"/>
+  <path d="M280 300c6 30-10 54-34 52-16-2-18-22-6-36 12-14 26-26 40-16z" fill="#1c2a6b" stroke="#0b1030" stroke-width="5"/>
+  <!-- face mask -->
+  <path d="M200 150c-52 0-80 34-80 66 0 34 34 58 80 58s80-24 80-58c0-32-28-66-80-66z" fill="#ffffff" stroke="#0b1030" stroke-width="5"/>
+  <ellipse cx="166" cy="192" rx="20" ry="25" fill="#ffffff" stroke="#0b1030" stroke-width="5"/><ellipse cx="234" cy="192" rx="20" ry="25" fill="#ffffff" stroke="#0b1030" stroke-width="5"/><circle cx="171" cy="198" r="10" fill="#0b1030"/><circle cx="229" cy="198" r="10" fill="#0b1030"/><circle cx="174" cy="194" r="3.5" fill="#ffffff"/><circle cx="232" cy="194" r="3.5" fill="#ffffff"/>
+  <!-- nose, mouth, teeth, cheeks -->
+  <path d="M188 226h24c0 10-6 16-12 16s-12-6-12-16z" fill="#f59a23" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M200 242v8M200 250c-6 8-18 8-22 0M200 250c6 8 18 8 22 0" stroke="#0b1030" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="192" y="252" width="16" height="13" rx="3" fill="#ffffff" stroke="#0b1030" stroke-width="3"/>
+  <path d="M200 252v13" stroke="#0b1030" stroke-width="2"/>
+  <ellipse cx="146" cy="238" rx="13" ry="8" fill="#f4a7b9" opacity="0.8"/><ellipse cx="254" cy="238" rx="13" ry="8" fill="#f4a7b9" opacity="0.8"/>
+  </g>
+  <!-- feet, Tux-style orange -->
+  <path d="M118 430c-30 0-44 22-30 30 22 12 74 10 94 0 12-8 0-30-28-30z" fill="#f59a23" stroke="#d97706" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M282 430c30 0 44 22 30 30-22 12-74 10-94 0-12-8 0-30 28-30z" fill="#f59a23" stroke="#d97706" stroke-width="5" stroke-linejoin="round"/>
+  <!-- tail peeking out -->
+  <circle cx="330" cy="400" r="22" fill="#ffffff" stroke="#0b1030" stroke-width="5"/>
+</g></g></svg>
+</section>
+
+<div class="grid">
+  <div class="card"><h3>Looks like Windows</h3><p>Taskbar, Start menu, system tray and a dark theme, on the Cinnamon desktop. No learning curve.</p></div>
+  <div class="card"><h3>Windows apps</h3><p>Double-click an .exe or .msi: Wine (newest stable) runs it. Bottles for the tricky ones.</p></div>
+  <div class="card"><h3>Games, like SteamOS</h3><p>Steam with Proton on for every game, Heroic (Epic, GOG), Lutris, GameMode, MangoHud and one-click graphics drivers.</p></div>
+  <div class="card"><h3>Android apps</h3><p>Double-click an .apk: Waydroid runs Android apps in their own windows.</p></div>
+  <div class="card"><h3>Every other format</h3><p>.deb, .rpm, .AppImage, .flatpakref and .jar just open. Mac .dmg files open as folders.</p></div>
+  <div class="card"><h3>A pure OS</h3><p>No ads, no tracking, no accounts. Built on Ubuntu 24.04 LTS - stable, with thousands of apps. Free for home and work.</p></div>
+</div>
+
+<h2>Try it, then install it</h2>
+<ol>
+  <li><b>Download</b> the ISO above (about 4 GB) onto a computer.</li>
+  <li><b>Write it to a USB stick</b> (8 GB or more) with <a href="https://rufus.ie" rel="noopener">Rufus</a>, <a href="https://etcher.balena.io" rel="noopener">balenaEtcher</a> or <a href="https://www.ventoy.net" rel="noopener">Ventoy</a>. This erases the stick.</li>
+  <li><b>Boot from the stick</b>: restart and press the boot-menu key (often F12, F11, Esc or F8). If it won't start, turn off <b>Secure Boot</b> in the firmware settings.</li>
+  <li><b>Try SK OS</b> without changing anything. Happy? Double-click <b>Install SK OS</b> on the desktop - on its own, or next to Windows. Back up first.</li>
+</ol>
+<p class="small">Needs a 64-bit PC, 4 GB RAM (8 GB for Android apps and Windows games) and 25 GB of disk. Not every Windows program works: anti-cheat games and programs that need Windows drivers usually don't, and very few Mac apps run anywhere but a Mac.</p>
+<p class="small">Check your download: the SHA-256 below should match. Windows: <code>certutil -hashfile sk-os-...iso SHA256</code> &middot; Mac/Linux: <code>sha256sum sk-os-...iso</code></p>
+
+<h2>Licence</h2>
+<p class="small">SK OS is free to download and use, at home or at work. Its own code, settings and artwork are all rights reserved: please don't copy, re-upload or re-brand it - send people here instead. The open-source programs inside SK OS keep their own licences.
+<a href="https://github.com/silocell/sk-os/blob/main/LICENSE" rel="noopener">Full licence</a> &middot; <a href="https://github.com/silocell/sk-os/issues" rel="noopener">Report a problem</a></p>
+<p class="small">SK OS isn't made by or connected with Canonical, Ubuntu, Microsoft, Valve, Google or the makers of FlowOS. &copy; 2026 Chausima Systems.</p>
+</main>
+<script>
+(function () {
+  var dl = document.getElementById("dl"), info = document.getElementById("dlinfo"), meta = document.getElementById("meta");
+  function gb(n) { return (n / 1073741824).toFixed(1) + " GB"; }
+  fetch("https://auth.chausima.com/sk-os/status.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
+    if (s.iso) {
+      dl.href = "https://auth.chausima.com/sk-os/" + s.iso; dl.setAttribute("aria-disabled", "false"); dl.setAttribute("download", s.iso);
+      info.textContent = "Version " + s.version + " \u00b7 64-bit PC \u00b7 " + gb(s.size);
+      meta.textContent = "Built " + (s.built || "") + (s.sha256 ? " \u00b7 SHA-256 " + s.sha256 : "") + (s.state === "building" ? " \u00b7 a new version is being built" : "");
+    } else if (s.state === "building") {
+      info.textContent = "The first version is being built right now - check back in a few hours (" + (s.stage || "working") + ")";
+    } else if (s.state === "failed") {
+      info.textContent = "Not available yet - the build hit a problem and is being fixed";
+    } else { info.textContent = "Coming soon"; }
+  }).catch(function () { info.textContent = "Coming soon"; });
+})();
+</script>
+</body>
+</html>
