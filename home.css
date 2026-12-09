@@ -49,12 +49,12 @@ body.found form.sb{max-width:620px}
 @media (max-width:600px){body.found .hero{flex-direction:column;align-items:flex-start;gap:12px}}
 .hint{color:var(--soft);font-size:.9rem;margin:12px 0 0;text-align:center}
 
-.apps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:34px;width:100%}
+.apps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:34px;width:100%}
 .apps a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px;border-radius:16px;text-decoration:none;font-size:.88rem;color:var(--text);text-align:center}
 .apps a:hover{background:var(--well)}
 .apps i{width:48px;height:48px;border-radius:15px;display:grid;place-items:center}
 .apps svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:560px){.apps{gap:2px}.apps a{font-size:.78rem;padding:10px 2px}.apps i{width:44px;height:44px;border-radius:13px} .ai .long{display:none}
+@media (max-width:560px){.apps{gap:2px;grid-template-columns:repeat(4,1fr)}.apps a{font-size:.78rem;padding:10px 2px}.apps i{width:44px;height:44px;border-radius:13px} .ai .long{display:none}
   .top .lnk{display:none}.langsel{padding:6px 8px;font-size:.85rem}}
 @media (max-width:340px){.apps{grid-template-columns:repeat(4,1fr)}}
 .who{white-space:nowrap}
