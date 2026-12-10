@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CTube · Chausima</title>
-<meta name="description" content="CTube: videos that teach, from hand-picked channels on science, maths, space, making and big questions. Plays in YouTube's own player.">
+<meta name="description" content="CTube: search and watch YouTube videos, in YouTube's own player.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,9 +23,6 @@
   .ct-search:focus-within{border-color:var(--c2)}
   .ct-search input{flex:1;border:0;background:none;font:inherit;color:var(--text);padding:8px 0;outline:none;min-width:0}
   .ct-search button{border:0;border-radius:999px;background:var(--c2);color:#fff;font:700 .95rem var(--body);padding:8px 14px;cursor:pointer}
-  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
-  .chips button{flex:none;border:1.5px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:7px 14px;font:700 .92rem var(--body);cursor:pointer}
-  .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}
   .card{display:block;text-decoration:none;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left;font:inherit}
   .thumb{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--well)}
@@ -33,8 +30,10 @@
   .card:hover .thumb img,.card:focus-visible .thumb img{transform:scale(1.04)}
   .card h3{font:700 1rem/1.3 var(--body);margin:9px 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
   .card p{margin:0;color:var(--soft);font-size:.88rem}
-  .sub{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px;background:var(--well);color:var(--soft)}
+  .len{position:absolute;right:7px;bottom:7px;background:rgba(0,0,0,.8);color:#fff;font:700 .78rem var(--body);border-radius:6px;padding:1px 6px}
+  .len.live{background:#d23b3b}
   .empty{color:var(--soft);padding:40px 0;text-align:center}
+  .more[hidden]{display:none}
   .more{display:block;margin:26px auto 0;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 22px;font:700 1rem var(--body);cursor:pointer}
   /* the player */
   .pl{position:fixed;inset:0;z-index:50;background:rgba(8,12,28,.82);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px}
@@ -68,13 +67,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4" width="21" height="16" rx="5" fill="#d23b3b"/><path d="M10 8.6v6.8l5.6-3.4z" fill="#fff"/></svg>
       <b>CTube</b>
     </a>
-    <p class="ct-tag">Videos that teach, from hand-picked channels.</p>
+    <p class="ct-tag" id="tag">Popular on YouTube right now</p>
     <form class="ct-search" id="sf" role="search">
-      <input id="q" type="search" placeholder="Search CTube videos" aria-label="Search CTube videos" autocomplete="off">
+      <input id="q" type="search" placeholder="Search YouTube" aria-label="Search YouTube" autocomplete="off">
       <button type="submit">Search</button>
     </form>
   </div>
-  <div class="chips" id="chips" role="toolbar" aria-label="Subjects"></div>
   <div class="grid" id="grid" aria-live="polite"></div>
   <button class="more" id="more" hidden>Show more</button>
 </main>
@@ -101,8 +99,9 @@
 
 <script>
 (function () {
+  var API = "https://auth.chausima.com/ctube-api";
   var $ = function (id) { return document.getElementById(id); };
-  var feed = { channels: [], videos: [] }, chan = {}, subject = "All", query = "", shown = 24, list = [];
+  var all = [], next = "", query = "", busy = false, feed = null, mode = "";
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function ago(p) {
     var s = (Date.now() - new Date(p).getTime()) / 1000;
@@ -110,74 +109,97 @@
     for (var i = 0; i < u.length; i++) if (s >= u[i][0]) { var n = Math.floor(s / u[i][0]); return n + " " + u[i][1] + (n > 1 ? "s" : "") + " ago"; }
     return "just now";
   }
-  function views(v) { return v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M views" : v >= 1e3 ? Math.round(v / 1e3) + "K views" : v ? v + " views" : ""; }
-  function chips() {
-    var subs = ["All"]; feed.channels.forEach(function (c) { if (subs.indexOf(c.subject) < 0) subs.push(c.subject); });
-    $("chips").innerHTML = subs.map(function (s) { return '<button type="button" aria-pressed="' + (s === subject) + '">' + esc(s) + "</button>"; }).join("");
-    Array.prototype.forEach.call($("chips").children, function (b) { b.onclick = function () { subject = b.textContent; shown = 24; chips(); draw(); }; });
+  function views(v) { return v >= 1e9 ? (v / 1e9).toFixed(1).replace(/\.0$/, "") + "B views" : v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M views" : v >= 1e3 ? Math.round(v / 1e3) + "K views" : v ? v + " views" : ""; }
+  function get(path) { return fetch(API + path).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); }); }
+  // our own list of channels: used when YouTube search isn't available (no key yet, or the day's quota is used up)
+  function loadFeed() {
+    if (feed) return Promise.resolve(feed);
+    return fetch("/ctube/feed.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (f) {
+      var ch = {}; f.channels.forEach(function (c) { ch[c.id] = c.name; });
+      feed = f.videos.map(function (v) { return { id: v.id, t: v.t, ch: ch[v.c] || "", p: v.p, v: v.v, d: v.d, len: "" }; });
+      return feed;
+    });
   }
-  function filter() {
-    var words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    list = feed.videos.map(function (v) {
-      var c = chan[v.c] || {};
-      if (subject !== "All" && c.subject !== subject) return null;
-      if (!words.length) return [0, v];
-      var t = (v.t + " " + (c.name || "") + " " + v.d).toLowerCase(), sc = 0;
-      for (var i = 0; i < words.length; i++) { if (t.indexOf(words[i]) < 0) return null; sc += v.t.toLowerCase().indexOf(words[i]) >= 0 ? 3 : 1; }
-      return [sc, v];
-    }).filter(Boolean);
-    if (words.length) list.sort(function (a, b) { return b[0] - a[0]; });
-    list = list.map(function (x) { return x[1]; });
+  function feedSearch(q) {
+    return loadFeed().then(function (f) {
+      var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+      return f.map(function (v) { var t = (v.t + " " + v.ch + " " + v.d).toLowerCase(), sc = 0;
+        for (var i = 0; i < words.length; i++) { if (t.indexOf(words[i]) < 0) return null; sc += v.t.toLowerCase().indexOf(words[i]) >= 0 ? 3 : 1; } return [sc, v]; })
+        .filter(Boolean).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });
+    });
   }
-  function draw() {
-    filter();
+  function card(v) {
+    return '<button class="card" type="button" data-id="' + esc(v.id) + '"><div class="thumb"><img loading="lazy" alt="" onerror="this.style.visibility=\'hidden\'" src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg">' +
+      (v.live ? '<span class="len live">LIVE</span>' : v.len ? '<span class="len">' + esc(v.len) + "</span>" : "") + "</div>" +
+      "<h3>" + esc(v.t) + "</h3><p>" + esc(v.ch) + "</p><p>" + [views(v.v), v.p ? ago(v.p) : ""].filter(Boolean).join(" · ") + "</p></button>";
+  }
+  function draw(note) {
     var g = $("grid");
-    if (!list.length) { g.innerHTML = '<p class="empty">No videos found' + (query ? " for “" + esc(query) + "”" : "") + ". Try another word or subject.</p>"; $("more").hidden = true; return; }
-    g.innerHTML = list.slice(0, shown).map(function (v) {
-      var c = chan[v.c] || {};
-      return '<button class="card" type="button" data-id="' + esc(v.id) + '"><div class="thumb"><img loading="lazy" alt="" onerror="this.style.visibility='hidden'" src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg"></div>' +
-        "<h3>" + esc(v.t) + '</h3><p><span class="sub">' + esc(c.subject || "") + "</span>" + esc(c.name || "") + "</p><p>" + [views(v.v), ago(v.p)].filter(Boolean).join(" · ") + "</p></button>";
-    }).join("");
-    $("more").hidden = list.length <= shown;
+    if (!all.length) { g.innerHTML = '<p class="empty">' + (note || ("No videos found" + (query ? " for “" + esc(query) + "”" : "") + ".")) + "</p>"; $("more").hidden = true; return; }
+    g.innerHTML = (note ? '<p class="empty" style="grid-column:1/-1;padding:0 0 4px;text-align:left">' + note + "</p>" : "") + all.map(card).join("");
+    $("more").hidden = !next;
     Array.prototype.forEach.call(g.querySelectorAll(".card"), function (b) { b.onclick = function () { play(b.getAttribute("data-id"), true); }; });
   }
-  function find(id) { for (var i = 0; i < feed.videos.length; i++) if (feed.videos[i].id === id) return feed.videos[i]; return null; }
+  var LIMIT = "YouTube search is resting for today (it has a daily limit), so these are from CTube's own channels.";
+  function home() {
+    query = ""; next = ""; $("tag").textContent = "Popular on YouTube right now";
+    get("/popular").then(function (j) { all = j.items || []; draw(); })
+      .catch(function () { loadFeed().then(function (f) { all = f.slice(0, 36); $("tag").textContent = "New from CTube's channels"; draw(); }); });
+  }
+  function search(q, more) {
+    if (busy) return; busy = true;
+    if (!more) { query = q; all = []; next = ""; $("grid").innerHTML = '<p class="empty">Searching…</p>'; $("tag").textContent = "Results for “" + q + "”"; }
+    get("/search?q=" + encodeURIComponent(q) + (more && next ? "&page=" + encodeURIComponent(next) : "")).then(function (j) {
+      var seen = {}; all.forEach(function (v) { seen[v.id] = 1; });
+      all = all.concat((j.items || []).filter(function (v) { return !seen[v.id]; })); next = j.next || ""; mode = "yt"; draw();
+    }).catch(function () {
+      feedSearch(q).then(function (r) { all = r; next = ""; mode = "feed"; draw(LIMIT); });
+    }).then(function () { busy = false; });
+  }
+  var known = {};
+  function find(id) {
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return Promise.resolve(all[i]);
+    if (known[id]) return Promise.resolve(known[id]);
+    return get("/video?id=" + id).then(function (j) { return (j.items || [])[0]; })
+      .catch(function () { return loadFeed().then(function (f) { for (var i = 0; i < f.length; i++) if (f[i].id === id) return f[i]; return { id: id, t: "YouTube video", ch: "", d: "" }; }); });
+  }
   var last = null;
   function play(id, push) {
-    var v = find(id); if (!v || !/^[\w-]{6,20}$/.test(id)) return;
+    if (!/^[\w-]{11}$/.test(id)) return;
     last = document.activeElement;
-    $("pl-v").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(v.t) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-    $("pl-t").textContent = v.t;
-    var c = chan[v.c] || {};
-    $("pl-c").textContent = (c.name || "YouTube") + " · " + ago(v.p);
-    $("pl-d").textContent = v.d || "";
+    $("pl-v").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    $("pl-t").textContent = ""; $("pl-c").textContent = ""; $("pl-d").textContent = "";
     $("pl-yt").href = "https://www.youtube.com/watch?v=" + id;
     $("pl").classList.add("open"); document.body.style.overflow = "hidden"; $("pl-x").focus();
-    if (push) history.pushState({ v: id }, "", "#v=" + id);
+    if (push) history.pushState({ v: id }, "", location.search + "#v=" + id);
+    find(id).then(function (v) { if (!v) return; known[id] = v;
+      $("pl-t").textContent = v.t; $("pl-c").textContent = [v.ch, views(v.v), v.p ? ago(v.p) : ""].filter(Boolean).join(" · "); $("pl-d").textContent = v.d || ""; });
   }
   function close(back) {
     if (!$("pl").classList.contains("open")) return;
     $("pl").classList.remove("open"); $("pl-v").innerHTML = ""; document.body.style.overflow = "";
-    if (back && location.hash) history.pushState({}, "", location.pathname);
+    if (back && location.hash) history.pushState({}, "", location.pathname + location.search);
     if (last) last.focus();
   }
   $("pl-x").onclick = function () { close(true); };
   $("pl").onclick = function (e) { if (e.target === $("pl")) close(true); };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
-  window.addEventListener("popstate", function () { var m = location.hash.match(/v=([\w-]+)/); m ? play(m[1], false) : close(false); });
+  function route() {
+    var q = new URLSearchParams(location.search).get("q") || "";
+    if (q !== query || !all.length) { $("q").value = q; q ? search(q) : home(); }
+    var m = location.hash.match(/v=([\w-]{11})/); m ? play(m[1], false) : close(false);
+  }
+  window.addEventListener("popstate", route);
   $("pl-share").onclick = function () {
     var u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { $("pl-share").textContent = "Copied"; setTimeout(function () { $("pl-share").textContent = "Copy link"; }, 1500); }, function () { prompt("Copy this link:", u); });
   };
-  $("more").onclick = function () { shown += 24; draw(); };
-  $("sf").onsubmit = function (e) { e.preventDefault(); query = $("q").value.trim(); shown = 24; draw(); };
-  $("q").oninput = function () { if (!$("q").value.trim() && query) { query = ""; draw(); } };
-  var start = new URLSearchParams(location.search).get("q");
-  if (start) { query = start; $("q").value = start; }
-  fetch("/ctube/feed.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (f) {
-    feed = f; feed.channels.forEach(function (c) { chan[c.id] = c; });
-    chips(); draw();
-    var m = location.hash.match(/v=([\w-]+)/); if (m) play(m[1], false);
-  }).catch(function () { $("grid").innerHTML = '<p class="empty">CTube couldn\'t load its videos. Check your connection and reload.</p>'; });
+  $("more").onclick = function () { if (query && next) search(query, true); };
+  $("sf").onsubmit = function (e) {
+    e.preventDefault(); var q = $("q").value.trim();
+    history.pushState({}, "", location.pathname + (q ? "?q=" + encodeURIComponent(q) : ""));
+    q ? search(q) : home(); $("q").blur();
+  };
+  route();
 })();
 </script>
 </body>
