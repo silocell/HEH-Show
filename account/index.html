@@ -131,6 +131,13 @@ dt{color:var(--soft)} dd{margin:0;overflow-wrap:anywhere;font-weight:700;color:v
         <p class="okmsg" id="pwMsg" role="status"></p>
         <p class="small" id="pwForgot">Forgot it? Choose <b>Forgot?</b> on the <a href="https://auth.chausima.com/">sign-in page</a> and we'll email you a link from auth@chausima.com.</p>
       </div>
+      <div class="card" id="phraseCard" hidden>
+        <h2>Security phrase</h2>
+        <p class="small" style="margin-top:0">Pick a few words only you know. Every real email from Chausima Account (like "reset your password") will show them. If an email says it's from us but doesn't show your phrase, it's fake.</p>
+        <form class="inline" id="phraseForm"><div class="field"><label for="phrase">Your phrase</label><input id="phrase" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="e.g. purple tiger on a bike"></div><button class="btn ghost">Save</button></form>
+        <p class="okmsg" id="phraseMsg" role="status"></p>
+        <p class="small">Don't use a password, and never type your phrase into an email or another website.</p>
+      </div>
       <div class="card">
         <h2>Where it works</h2>
         <p><b>Chausima Suite</b>: Docs, Sheets, Slides, Forms, Whiteboard and more. Choose <b>Sign in with Chausima</b> there.</p>
@@ -194,6 +201,8 @@ dt{color:var(--soft)} dd{margin:0;overflow-wrap:anywhere;font-weight:700;color:v
     $("pLpT").hidden = $("pLp").hidden = !u.launchpadEmail; $("pLp").textContent = u.launchpadEmail || "";
     var noPw = u.launchpad && u.hasPassword === false;
     $("pwForm").hidden = noPw; $("pwSso").hidden = !noPw; $("pwForgot").hidden = noPw;
+    $("phraseCard").hidden = !u.launchpad;
+    if (u.phrase !== undefined && document.activeElement !== $("phrase")) $("phrase").value = u.phrase || "";
     if (u.launchpad && u.hasPassword === undefined) call("/me", {}, true).then(function (j) { if (j.ok && j.user.hasPassword !== undefined) show(j.user); });
     $("signin").hidden = true; $("home").hidden = false; $("out").hidden = false;
     document.title = "Chausima Account · " + u.email;
@@ -228,6 +237,13 @@ dt{color:var(--soft)} dd{margin:0;overflow-wrap:anywhere;font-weight:700;color:v
   $("nameForm").addEventListener("submit", function (e) {
     e.preventDefault();
     call("/name", { name: $("newName").value.trim() }, true).then(function (j) { $("nameMsg").textContent = j.ok ? "Saved." : (j.reason || "Couldn't save."); $("nameMsg").style.color = j.ok ? "" : "var(--bad)"; if (j.ok) show(j.user); });
+  });
+  $("phraseForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    call("/phrase", { phrase: $("phrase").value.trim() }, true).then(function (j) {
+      $("phraseMsg").textContent = j.ok ? (j.phrase ? "Saved. Real Chausima emails will show \u201c" + j.phrase + "\u201d." : "Removed.") : (j.reason || "Couldn't save.");
+      $("phraseMsg").style.color = j.ok ? "" : "var(--bad)";
+    });
   });
   $("pwForm").addEventListener("submit", function (e) {
     e.preventDefault();
