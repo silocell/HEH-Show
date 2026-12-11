@@ -65,6 +65,7 @@
     document.title = q + " - " + (SAFE_MODE ? T("safeTitle") + " - " + brand() : brand());
     var res = $("res");
     res.innerHTML = '<div class="aibox"><p>' + esc(T("explained")) + '</p><a class="ai" style="text-decoration:none" href="' + esc(aiUrl(q)) + '">' + SPARK + esc(T("askAi")) + '</a></div><div class="rgrid"><div class="rmain"><p class="rh">' + esc(T("searching")) + '</p><div id="rw"></div></div><aside class="rside"><div id="rk"></div><div id="rv"></div></aside></div>';
+    if (window.ChzBoost) ChzBoost.answer(q, res);
     var found = 0, done = 0;
     var site = !SAFE_MODE && siteOf(q);
     if (site) {

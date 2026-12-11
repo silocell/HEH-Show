@@ -5,6 +5,7 @@
   "use strict";
   var S = {
     en: {
+      openApp: "Open", calculator: "Calculator", timeNow: "The time now", dictionary: "Dictionary", wind: "wind {n} km/h", today2: "Today", cmdTitle: "Go anywhere", cmdPh: "Type an app or something to do…", cmdSearch: "Search the web", cmdLang: "Language", cmdClear: "Clear recent searches", cmdWeb: "Search for “{q}”", tabs: "Main", tabHome: "Home", tabApps: "Apps",
       morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening", h1a: "Find it, write it,", h1b: "share it.", sub: "Search our own index, videos and Wikipedia side by side. Mail, the Suite and Design open with the same Chausima Account.", today: "Today on Chausima", stamp: "New · SK OS", osReady: "SK OS is ready to download", osReadySub: "Free · {s} GB · runs Windows games and Android apps", osBuilding: "SK OS is being built", osEta: "Ready around {t}", osAbout: "Our own free operating system", popularCtube: "Popular on CTube", mailNew: "Photos and files in Mail", mailNewSub: "Attach up to 40 MB to any email", open: "Open", safeH1a: "Search safely,", safeH1b: "learn anything.", appMail: "Your @chausima.com email", appSuite: "Write, Grid, Present", appDesign: "Make anything", appHWLAI: "Ask and learn", appSend: "Send big files", appBoard: "Draw together", appSKCode: "Make games", appCTube: "Watch and learn", appHWLBrowser: "Our web browser", appLaunchpad: "Homework Launchpad", appaccount: "Settings and safety",
       langName: "English", language: "Language", about: "About", signin: "Sign in", account: "Account",
       searchWeb: "Search the web", search: "Search", aiMode: "AI Mode",
@@ -20,6 +21,7 @@
       backOpen: "Back to Chausima Search", apps: "Chausima apps"
     },
     hi: {
+      openApp: "खोलें", calculator: "कैलकुलेटर", timeNow: "अभी का समय", dictionary: "शब्दकोश", today2: "आज", cmdTitle: "कहीं भी जाएँ", cmdPh: "कोई ऐप या काम लिखें…", cmdSearch: "वेब पर खोजें", cmdLang: "भाषा", cmdClear: "हाल की खोजें मिटाएँ", tabHome: "होम", tabApps: "ऐप्स",
       morning: "सुप्रभात", afternoon: "नमस्कार", evening: "शुभ संध्या", h1a: "खोजिए, लिखिए,", h1b: "साझा कीजिए।", sub: "हमारी अपनी खोज, वीडियो और विकिपीडिया साथ-साथ। मेल, सुइट और डिज़ाइन एक ही चौसिमा खाते से खुलते हैं।", today: "आज चौसिमा पर", stamp: "नया · SK OS", osReady: "SK OS डाउनलोड के लिए तैयार है", osBuilding: "SK OS बन रहा है", osEta: "लगभग {t} तक तैयार", popularCtube: "CTube पर लोकप्रिय", mailNew: "मेल में फ़ोटो और फ़ाइलें", mailNewSub: "किसी भी ईमेल में 40 MB तक जोड़ें", open: "खोलें", safeH1a: "सुरक्षित खोजिए,", safeH1b: "कुछ भी सीखिए।",
       langName: "हिन्दी", language: "भाषा", about: "परिचय", signin: "साइन इन करें", account: "खाता",
       searchWeb: "वेब पर खोजें", search: "खोजें", aiMode: "AI मोड",
@@ -35,6 +37,7 @@
       backOpen: "चौसिमा सर्च पर वापस", apps: "चौसिमा ऐप्स"
     },
     gu: {
+      openApp: "ખોલો", calculator: "કેલ્ક્યુલેટર", timeNow: "હમણાંનો સમય", dictionary: "શબ્દકોશ", today2: "આજે", cmdTitle: "ક્યાંય પણ જાઓ", cmdPh: "કોઈ ઍપ અથવા કામ લખો…", cmdSearch: "વેબ પર શોધો", cmdLang: "ભાષા", cmdClear: "તાજેતરની શોધ ભૂંસો", tabHome: "હોમ", tabApps: "ઍપ્સ",
       morning: "સુપ્રભાત", afternoon: "નમસ્તે", evening: "શુભ સાંજ", h1a: "શોધો, લખો,", h1b: "શેર કરો.", sub: "અમારી પોતાની શોધ, વિડિયો અને વિકિપીડિયા સાથે-સાથે. મેઇલ, સ્યુટ અને ડિઝાઇન એક જ ચૌસિમા ખાતાથી ખૂલે છે.", today: "આજે ચૌસિમા પર", stamp: "નવું · SK OS", osReady: "SK OS ડાઉનલોડ માટે તૈયાર છે", osBuilding: "SK OS બની રહ્યું છે", osEta: "લગભગ {t} સુધીમાં તૈયાર", popularCtube: "CTube પર લોકપ્રિય", mailNew: "મેઇલમાં ફોટા અને ફાઇલો", mailNewSub: "કોઈપણ ઇમેઇલમાં 40 MB સુધી જોડો", open: "ખોલો", safeH1a: "સુરક્ષિત રીતે શોધો,", safeH1b: "કંઈ પણ શીખો.",
       langName: "ગુજરાતી", language: "ભાષા", about: "અમારા વિશે", signin: "સાઇન ઇન કરો", account: "એકાઉન્ટ",
       searchWeb: "વેબ પર શોધો", search: "શોધો", aiMode: "AI મોડ",
@@ -50,6 +53,7 @@
       backOpen: "ચૌસિમા સર્ચ પર પાછા જાઓ", apps: "ચૌસિમા ઍપ્સ"
     },
     bho: {
+      openApp: "खोलीं", calculator: "कैलकुलेटर", timeNow: "अभी के समय", dictionary: "शब्दकोश", today2: "आज", cmdTitle: "कहीं जाईं", cmdPh: "कवनो ऐप भा काम लिखीं…", cmdSearch: "वेब पर खोजीं", cmdLang: "भाषा", cmdClear: "हाल के खोज मिटाईं", tabHome: "होम", tabApps: "ऐप्स",
       morning: "सुप्रभात", afternoon: "प्रणाम", evening: "शुभ सांझ", h1a: "खोजीं, लिखीं,", h1b: "बाँटीं।", sub: "हमनी के आपन खोज, वीडियो आ विकिपीडिया एके साथे। मेल, सुइट आ डिज़ाइन एके चौसिमा खाता से खुलेला।", today: "आज चौसिमा पर", stamp: "नया · SK OS", osReady: "SK OS डाउनलोड खातिर तइयार बा", osBuilding: "SK OS बन रहल बा", osEta: "करीब {t} ले तइयार", popularCtube: "CTube पर लोकप्रिय", mailNew: "मेल में फोटो आ फाइल", mailNewSub: "कवनो ईमेल में 40 MB ले जोड़ीं", open: "खोलीं", safeH1a: "सुरक्षित खोजीं,", safeH1b: "कुछुओ सीखीं।",
       langName: "भोजपुरी", language: "भाषा", about: "परिचय", signin: "साइन इन करीं", account: "खाता",
       searchWeb: "वेब पर खोजीं", search: "खोजीं", aiMode: "AI मोड",
