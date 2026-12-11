@@ -4,12 +4,12 @@
    Usage (same as the old intro):  BrandIntro.play("home" | "site" | "chausima" | "hwl", { onDone })            */
 (function () {
   "use strict";
-  var PAL = ["#1f4fd8", "#c8312b", "#f2b705", "#1f8a55", "#7a4fd8"];
+  var PAL = ["#C2412D", "#E39B2D", "#2B7A64", "#33408F", "#7A3D73"];
   var SCENES = {
-    home:     { bg: "#ffffff", dark: "#0f1424", ink: "#17245c", word: "CHAUSIMA", sub: "ONE ACCOUNT FOR EVERYTHING" },
-    site:     { bg: "#fdfdf8", dark: "#1d2a24", ink: "#1f3a93", word: "CHAUSIMA", sub: "BUILT BY HWL SYSTEMS" },
-    chausima: { bg: "#ffffff", dark: "#151a24", ink: "#c8312b", word: "CHAUSIMA", sub: "MAIL" },
-    hwl:      { bg: "#ffffff", dark: "#10162a", ink: "#1f4fd8", word: "HWL", sub: "HOMEWORK LAUNCHPAD" }
+    home:     { bg: "#F7F1E6", dark: "#15121D", ink: "#1F1A2E", word: "CHAUSIMA", sub: "ONE ACCOUNT FOR EVERYTHING" },
+    site:     { bg: "#F7F1E6", dark: "#15121D", ink: "#33408F", word: "CHAUSIMA", sub: "BUILT BY HWL SYSTEMS" },
+    chausima: { bg: "#F7F1E6", dark: "#15121D", ink: "#C2412D", word: "CHAUSIMA", sub: "MAIL" },
+    hwl:      { bg: "#F7F1E6", dark: "#15121D", ink: "#33408F", word: "HWL", sub: "HOMEWORK LAUNCHPAD" }
   };
   var JOBS = ["layout", "type", "colour", "logo", "search", "safety", "icons", "grid", "links", "words", "spacing", "motion", "buttons", "checks"];
 
@@ -22,7 +22,7 @@
     try { sessionStorage.setItem("bi.seen." + name, "1"); } catch (e) {}
 
     var darkMode = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches && name !== "site";
-    var BG = darkMode ? sc.dark : sc.bg, INK = darkMode ? "#e9ecf8" : sc.ink, LINE = darkMode ? "rgba(255,255,255,.22)" : "rgba(23,36,92,.22)";
+    var BG = darkMode ? sc.dark : sc.bg, INK = darkMode ? "#F6F0E5" : sc.ink, LINE = darkMode ? "rgba(255,255,255,.22)" : "rgba(31,26,46,.22)";
     var wrap = document.createElement("div");
     wrap.setAttribute("aria-hidden", "true");
     wrap.style.cssText = "position:fixed;inset:0;z-index:2147483600;background:" + BG + ";transition:opacity .45s ease,transform .45s ease;cursor:pointer";
@@ -63,7 +63,7 @@
     (function () {
       var o = document.createElement("canvas"), fs = Math.min(W * (sc.word.length > 4 ? 0.16 : 0.3), H * 0.32, 220);
       o.width = W; o.height = H; var g = o.getContext("2d");
-      g.fillStyle = "#000"; g.font = "800 " + fs + "px 'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif";
+      g.fillStyle = "#000"; g.font = "600 " + fs + "px 'Fraunces','Atkinson Hyperlegible',Georgia,serif";
       g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(sc.word, W / 2, H * 0.44);
       var step = Math.max(4, Math.round(fs / 26)), d = g.getImageData(0, 0, W, H).data;
       for (var y = 0; y < H; y += step) for (var x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
@@ -122,7 +122,7 @@
             ctx.lineWidth = 2; ctx.strokeStyle = b.col; ctx.globalAlpha = fadeBoxes * fl; roundRect(b.x, b.y, b.w, b.h, 10); ctx.stroke(); ctx.globalAlpha = fadeBoxes;
             if (b.title) {   // the title box gets the name, letter by letter
               var n = Math.ceil(sc.word.length * fl), fs = Math.min(b.h * 0.62, b.w / (sc.word.length * 0.62));
-              ctx.fillStyle = INK; ctx.font = "800 " + fs + "px 'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif";
+              ctx.fillStyle = INK; ctx.font = "600 " + fs + "px 'Fraunces','Atkinson Hyperlegible',Georgia,serif";
               ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(sc.word.slice(0, n), b.x + b.w / 2, b.y + b.h / 2); ctx.textAlign = "left";
             }
           }

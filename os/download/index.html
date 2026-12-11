@@ -5,36 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downloading SK OS</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1c2a6b">
+<meta name="theme-color" content="#15121D">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0f2c;--bg2:#1c2a6b;--card:#141a3c;--line:#ffffff1f;--text:#eef1ff;--soft:#b8c2e8;--accent:#4c8dff;--yellow:#ffd166;color-scheme:dark}
+:root{--bg:#15121D;--card:#1F1A2B;--line:#ffffff14;--text:#EDE7DC;--soft:#B5ADC0;--accent:#C2412D;--yellow:#E9A23B;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--text);
-  background:radial-gradient(1200px 700px at 75% 10%,#3a6ff055,transparent),linear-gradient(180deg,var(--bg2),var(--bg) 60%)}
+body{margin:0;font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--text);
+  background:radial-gradient(900px 600px at 75% 5%,#C2412D2e,transparent),radial-gradient(800px 500px at 15% 0%,#7A3D7333,transparent),var(--bg)}
 main{max-width:980px;margin:0 auto;padding:40px 20px 60px}
 .hero{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
 .logo{width:170px;height:170px;filter:drop-shadow(0 12px 30px #0008)}
-h1{font-size:64px;line-height:1;margin:0 0 10px;letter-spacing:-1px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;color:#FBF6EE}
+h1{font-size:62px;line-height:1;margin:0 0 10px;letter-spacing:-.03em}
 .lead{font-size:21px;color:var(--soft);margin:0 0 22px;max-width:620px}
 .dl{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--accent);color:#fff;text-decoration:none;
-  padding:14px 24px;border-radius:14px;font-weight:800;font-size:20px;box-shadow:0 8px 24px #4c8dff55}
-.dl small{font-weight:500;font-size:14px;opacity:.9}
-.dl[aria-disabled=true]{background:#5d6580;box-shadow:none;pointer-events:none}
+  padding:14px 26px;border-radius:999px;font-weight:700;font-size:19px}
+.dl small{font-weight:400;font-size:14px;opacity:.9}
+.dl[aria-disabled=true]{background:#4a4358;pointer-events:none}
 .meta{color:var(--soft);font-size:14px;margin-top:10px;word-break:break-all}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:38px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.card h3{margin:0 0 6px;font-size:19px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:20px}
 .card p{margin:0;color:var(--soft);font-size:15.5px}
-h2{font-size:28px;margin:40px 0 12px}
+h2{font-size:30px;margin:40px 0 12px}
 ol li,ul li{margin:6px 0;color:var(--soft)} ol li b,ul li b{color:var(--text)}
-code{background:#ffffff14;padding:1px 6px;border-radius:6px;font-size:14px}
-a{color:#9fc0ff}
+code{background:#ffffff12;padding:1px 6px;border-radius:6px;font-size:14px}
+a{color:#F2B9A9}
 .small{font-size:14px;color:var(--soft)}
-@media (max-width:700px){.hero{grid-template-columns:1fr}.logo{width:110px;height:110px;order:-1}h1{font-size:46px}}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.logo{width:110px;height:110px;order:-1}h1{font-size:44px}}
 </style>
 <style>.box{max-width:640px;margin:40px auto;text-align:center}.box .logo{width:120px;height:120px}
-.bar{height:8px;border-radius:4px;background:#ffffff1f;overflow:hidden;margin:18px auto;max-width:360px}
+.bar{height:8px;border-radius:4px;background:#ffffff14;overflow:hidden;margin:18px auto;max-width:360px}
 .bar i{display:block;height:100%;width:40%;background:var(--accent);border-radius:4px;animation:slide 1.4s ease-in-out infinite}
 @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 ol{text-align:left}</style>
@@ -43,7 +46,7 @@ ol{text-align:left}</style>
 <main>
 <div class="box">
   <svg xmlns="http://www.w3.org/2000/svg" class="logo" role="img" aria-label="SK OS" viewBox="0 0 512 512">
-<rect x="16" y="16" width="480" height="480" rx="110" fill="#1c2a6b"/>
+<rect x="16" y="16" width="480" height="480" rx="110" fill="#F7F1E6"/>
 <g transform="translate(96 40) scale(0.8)">
 <g>
   <!-- shadow -->
@@ -78,7 +81,7 @@ ol{text-align:left}</style>
   <circle cx="330" cy="400" r="22" fill="#ffffff" stroke="#0b1030" stroke-width="5"/>
 </g></g></svg>
   <h1 id="head" style="font-size:40px">Your download is starting...</h1>
-  <p class="lead" id="sub" style="margin:0 auto">SK OS is about 4 GB, so it can take a while. You can keep this page open.</p>
+  <p class="lead" id="sub" style="margin:0 auto">SK OS is about 3 GB, so it can take a while. You can keep this page open.</p>
   <div class="bar" id="bar"><i></i></div>
   <p class="small" id="manual">If it doesn't start, <a id="link" href="#">click here to download it</a>.</p>
   <p class="small" id="sum"></p>

@@ -6,10 +6,13 @@
 <title>HWL Launcher · every HWL Systems app in one place</title>
 <meta name="description" content="Download HWL Launcher for Windows, Mac or Linux: Chausima Design, Chausima Suite and the Homework Launchpad in one app.">
 <link rel="icon" href="https://raw.githubusercontent.com/silocell/HEH-Launchpad-Apps/main/launcher/icons/launcher-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1222;--bg2:#1a2450;--card:#161d33;--line:#29355c;--ink:#eef1fa;--soft:#a2abc8;--blue:#5b8cff;
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@media (prefers-color-scheme:light){:root{--bg:#eef2f8;--bg2:#dbe4fb;--card:#fff;--line:#dbe2ee;--ink:#0f172a;--soft:#526079;--blue:#1f4fd8}}
+:root{--bg:#15121D;--bg2:#3a1f2a;--card:#1E1A29;--line:#332D44;--ink:#F6F0E5;--soft:#ACA4B8;--blue:#C2412D;
+  --font:"Atkinson Hyperlegible",system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root{--bg:#F7F1E6;--bg2:#F6DCD4;--card:#FFFCF6;--line:#E3D8C5;--ink:#1F1A2E;--soft:#655F70;--blue:#C2412D}}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600}
 *{box-sizing:border-box}
 html,body{margin:0;background:radial-gradient(1100px 600px at 50% -20%,var(--bg2),transparent 70%),var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
 main{max-width:920px;margin:0 auto;padding:48px 20px 40px}
@@ -18,7 +21,7 @@ main{max-width:920px;margin:0 auto;padding:48px 20px 40px}
 h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:16px 0 8px;letter-spacing:-.02em}
 .lead{color:var(--soft);font-size:1.15rem;max-width:620px;margin:0 auto}
 .get{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 8px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
 .btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-size:1.08rem}
 .btn small{font-weight:500;opacity:.8}
 .note{color:var(--soft);font-size:.9rem;text-align:center;margin:6px 0 0}
