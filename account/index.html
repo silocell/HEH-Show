@@ -112,11 +112,11 @@ dt{color:var(--soft)} dd{margin:0;overflow-wrap:anywhere;font-weight:700;color:v
     <div class="ssobar" id="ssoGo" hidden></div>
     <p class="hand" id="hello">Hello!</p>
     <h1 id="name">Your account</h1>
-    <p class="lede">Your Chausima Account signs you in to every Chausima tool.</p>
+    <p class="lede">One Chausima Account for the Launchpad, Mail, CTube and every Chausima app. Change something here and it changes everywhere you sign in.</p>
     <div class="grid">
       <div class="card">
         <h2>Personal info</h2>
-        <dl><dt>Name</dt><dd id="pName">—</dd><dt>Chausima address</dt><dd id="pMail">—</dd></dl>
+        <dl><dt>Name</dt><dd id="pName">—</dd><dt>Chausima address</dt><dd id="pMail">—</dd><dt id="pLpT" hidden>Launchpad sign-in</dt><dd id="pLp" hidden>—</dd></dl>
         <form class="inline" id="nameForm"><div class="field"><label for="newName">Change your name</label><input id="newName" type="text" maxlength="60" autocomplete="name"></div><button class="btn ghost">Save</button></form>
         <p class="okmsg" id="nameMsg" role="status"></p>
       </div>
@@ -127,7 +127,9 @@ dt{color:var(--soft)} dd{margin:0;overflow-wrap:anywhere;font-weight:700;color:v
           <div class="field"><label for="newPw">New password</label><input id="newPw" type="password" autocomplete="new-password" minlength="8" required></div>
           <button class="btn">Change password</button>
         </form>
+        <p class="small" id="pwSso" hidden>You sign in with Microsoft or Google, so there's no password here. Change it with them.</p>
         <p class="okmsg" id="pwMsg" role="status"></p>
+        <p class="small" id="pwForgot">Forgot it? Choose <b>Forgot?</b> on the <a href="https://auth.chausima.com/">sign-in page</a> and we'll email you a link from auth@chausima.com.</p>
       </div>
       <div class="card">
         <h2>Where it works</h2>
@@ -189,6 +191,10 @@ dt{color:var(--soft)} dd{margin:0;overflow-wrap:anywhere;font-weight:700;color:v
     var first = (u.name || u.username).split(" ")[0];
     $("name").textContent = first + "'s account"; $("hello").textContent = "Hello, " + first + "!";
     $("pName").textContent = u.name; $("pMail").textContent = u.email; $("newName").value = u.name;
+    $("pLpT").hidden = $("pLp").hidden = !u.launchpadEmail; $("pLp").textContent = u.launchpadEmail || "";
+    var noPw = u.launchpad && u.hasPassword === false;
+    $("pwForm").hidden = noPw; $("pwSso").hidden = !noPw; $("pwForgot").hidden = noPw;
+    if (u.launchpad && u.hasPassword === undefined) call("/me", {}, true).then(function (j) { if (j.ok && j.user.hasPassword !== undefined) show(j.user); });
     $("signin").hidden = true; $("home").hidden = false; $("out").hidden = false;
     document.title = "Chausima Account · " + u.email;
     if (sso) {
