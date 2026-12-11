@@ -46,7 +46,7 @@ h1 i,h2 i{font-style:normal;color:var(--soft)}
 .top a.lnk{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--soft)}
 .top a.lnk:hover{color:var(--ink);background:var(--sunk)}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand svg{width:34px;height:34px;flex:none;overflow:visible}
+.brand svg{width:32px;height:32px;flex:none;border-radius:8px}
 .brand .word{font:700 1.3rem/1 var(--display);letter-spacing:-.03em;display:inline-flex}
 .brand .word.script{font-family:"Noto Sans Devanagari","Noto Sans Gujarati",var(--display);font-weight:700;letter-spacing:0}
 .brand small{font:500 .85rem var(--body);letter-spacing:0;color:var(--soft);border-left:1px solid var(--line2);padding-left:10px;margin-left:2px}

@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
-  <rect x="-50" y="-50" width="100" height="100" rx="22" fill="#F7F1E6"/>
-  <g transform="rotate(30)" fill="none" stroke-width="13" stroke-linecap="round">
-    <path stroke="#C2412D" d="M 32 0 A 32 32 0 0 1 17.9 26.5"/>
-    <path stroke="#E39B2D" d="M 12.0 29.7 A 32 32 0 0 1 -14.7 28.4"/>
-    <path stroke="#2B7A64" d="M -20.6 24.5 A 32 32 0 0 1 -31.8 3.9"/>
-    <path stroke="#33408F" d="M -31.2 -7.2 A 32 32 0 0 1 -17.4 -26.9"/>
-    <path stroke="#7A3D73" d="M -10.9 -30.1 A 32 32 0 0 1 14.7 -28.4"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img"><title>Chausima Systems</title><rect width="48" height="48" rx="11" fill="#E0432E"/><path fill="none" stroke="#FFFFFF" stroke-width="6" d="M33.2 15.6A12.5 12.5 0 1 0 33.2 32.4"/><rect x="29.5" y="20.5" width="7" height="7" rx="1.6" fill="#FFFFFF"/></svg>
