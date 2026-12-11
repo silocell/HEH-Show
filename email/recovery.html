@@ -34,19 +34,10 @@
       <!-- account -->
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 26px 0;">
         <tr><td style="background:#F5F5F7;border-radius:12px;padding:14px 16px;font:400 14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#6E6E73;">
-          Chausima Account<br><span style="font:600 16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111113;">{{ .Email }}</span>
+          Chausima Account<br><span style="font:600 16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111113;">{{ .Email }}</span>{{ with .Data }}{{ with .chz_phrase }}
+          <br><span style="display:inline-block;margin-top:8px;">Security phrase</span><br><span style="font:600 16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111113;">{{ . }}</span>{{ end }}{{ end }}
         </td></tr>
       </table>
-      <!-- security phrase: only real Chausima emails know it -->
-      {{ with .Data }}{{ with .chz_phrase }}
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:-12px 0 26px 0;">
-        <tr><td style="border:1.5px solid #16916B;border-radius:12px;padding:12px 16px;font:400 13px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#6E6E73;">
-          <span style="font:600 13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#16916B;">&#10003; Your security phrase</span><br>
-          <span style="font:600 17px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111113;">{{ . }}</span><br>
-          Only real Chausima emails show this.
-        </td></tr>
-      </table>
-      {{ end }}{{ end }}
       <!-- button (bulletproof: a padded link inside a table cell, so Outlook draws it too) -->
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px 0;">
         <tr><td align="center" bgcolor="#111113" style="border-radius:999px;">
@@ -64,7 +55,6 @@
     <tr><td style="padding:22px 6px 0 6px;font:400 12px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#6E6E73;">
       You're getting this because a password reset was asked for on auth.chausima.com.<br>
       Chausima will never ask for your password, codes or bank details by email.<br>
-      Real Chausima emails show your security phrase. Set one at <a href="https://chausima.com/account/" style="color:#6E6E73;">chausima.com/account</a>.<br>
       Help: <a href="mailto:info@chausima.com" style="color:#6E6E73;">info@chausima.com</a> &nbsp;·&nbsp; <a href="https://chausima.com/account/" style="color:#6E6E73;">chausima.com/account</a><br>
       <span style="color:#8E8E93;">Chausima Systems · HWL Systems</span>
     </td></tr>
