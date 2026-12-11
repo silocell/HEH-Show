@@ -55,7 +55,7 @@
 .btn:hover{background:var(--hover)}\
 .btn:focus-visible{outline:3px solid var(--focus);outline-offset:1px}\
 .btn svg{width:22px;height:22px;fill:currentColor}\
-.panel{position:fixed;z-index:2147483000;width:340px;max-width:calc(100vw - 16px);max-height:min(560px,calc(100vh - 80px));overflow:auto;background:var(--card);color:var(--ink);border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.08);padding:10px 10px 6px;font:14px/1.3 "Atkinson Hyperlegible",system-ui,-apple-system,Segoe UI,sans-serif;transform-origin:top right;animation:pop .14s ease-out}\
+.panel{position:fixed;z-index:2147483000;width:340px;max-width:calc(100vw - 16px);max-height:min(560px,calc(100vh - 80px));overflow:auto;background:var(--card);color:var(--ink);border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.08);padding:10px 10px 6px;font:14px/1.3 Inter,system-ui,-apple-system,Segoe UI,sans-serif;transform-origin:top right;animation:pop .14s ease-out}\
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}\
 @media (prefers-reduced-motion:reduce){.panel{animation:none}}\
 .air{height:5px;border-radius:3px;margin:2px 6px 10px;background:repeating-linear-gradient(135deg,var(--red) 0 10px,transparent 10px 15px,var(--blue) 15px 25px,transparent 25px 30px)}\

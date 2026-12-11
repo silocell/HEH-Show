@@ -25,17 +25,17 @@
 
   /* ---------- the apps, for suggestions and the command bar ---------- */
   var APPS = [
-    ["Mail", "https://mail.chausima.com/", "mail", "#C2412D", "email inbox write"],
-    ["Suite", "https://suite.chausima.com/", "note", "#33408F", "documents write grid present notebook office"],
-    ["Design", "https://design.chausima.com/", "palette", "#E39B2D", "photo vector video audio draw"],
+    ["Mail", "https://mail.chausima.com/", "mail", "#E0432E", "email inbox write"],
+    ["Suite", "https://suite.chausima.com/", "note", "#3554D1", "documents write grid present notebook office"],
+    ["Design", "https://design.chausima.com/", "palette", "#F2A33A", "photo vector video audio draw"],
     ["CTube", "/ctube/", "play", "#9B3B6E", "videos youtube watch"],
-    ["HWL AI", "https://hwlai.civilinitiatives.org/", "sparkle", "#7A3D73", "ask chat ai help"],
-    ["Send", "https://send.chausima.com/", "arrow", "#2B7A64", "files transfer share big"],
+    ["HWL AI", "https://hwlai.civilinitiatives.org/", "sparkle", "#8B3F9E", "ask chat ai help"],
+    ["Send", "https://send.chausima.com/", "arrow", "#16916B", "files transfer share big"],
     ["Board", "https://board.chausima.com/", "brush", "#A8502F", "whiteboard draw together"],
     ["SK Code", "https://games.civilinitiatives.org/editor/", "rabbit", "#3F7FA6", "scratch games make code blocks"],
-    ["SK OS", "/os/", "window", "#1F1A2E", "download operating system linux windows"],
-    ["Homework Launchpad", "https://civilinitiatives.org/", "rocket", "#33408F", "school homework launchpad"],
-    ["Safe Search", "/s-web/", "shield", "#2B7A64", "children kids safe"],
+    ["SK OS", "/os/", "window", "#111113", "download operating system linux windows"],
+    ["Homework Launchpad", "https://civilinitiatives.org/", "rocket", "#3554D1", "school homework launchpad"],
+    ["Safe Search", "/s-web/", "shield", "#16916B", "children kids safe"],
     ["Chausima Account", "/account/", "user", "#5D6B4E", "sign in settings profile password"]
   ];
   function appMatches(q) {

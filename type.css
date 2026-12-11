@@ -1,8 +1,8 @@
-/* Chausima type layer: Fraunces for headings, Atkinson Hyperlegible for reading, a little paper grain.
-   Added to the older Launchpad pages so they speak the same language as chausima.com. */
-body{font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif!important}
-h1,h2,h3,.title,.k-title,.brand{font-family:"Fraunces",Georgia,serif!important;font-weight:600!important;letter-spacing:-.02em}
-h1 i,h2 i{font-style:italic;font-weight:500}
-code,kbd,pre,.mono{font-family:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace!important}
+/* Chausima type layer (Dec 2026, clean): one sans-serif everywhere, tight headings, no textures.
+   Added to older pages so they match chausima.com and the Launchpad. */
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans Devanagari,Noto Sans Gujarati,system-ui,sans-serif!important;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background-image:none!important}
+h1,h2,h3,.title,.k-title,.brand{font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans Devanagari,Noto Sans Gujarati,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.025em;font-style:normal!important}
+h1 i,h2 i,h3 i{font-style:normal!important}
+code,kbd,pre,.mono{font-family:ui-monospace,SF Mono,JetBrains Mono,Menlo,Consolas,monospace!important}
 button,input,select,textarea{font-family:inherit}
 .ski{display:inline-flex;vertical-align:baseline}

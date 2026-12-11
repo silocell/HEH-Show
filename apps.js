@@ -9,17 +9,17 @@
   if (window.__chausimaApps) return; window.__chausimaApps = true;
 
   var APPS = [
-    { id: "launchpad", name: "Launchpad", url: "https://civilinitiatives.org/", bg: "#1F1A2E", hosts: ["civilinitiatives.org", "www.civilinitiatives.org"],
+    { id: "launchpad", name: "Launchpad", url: "https://civilinitiatives.org/", bg: "#111113", hosts: ["civilinitiatives.org", "www.civilinitiatives.org"],
       icon: '<path d="M12 3c3 2.5 4 6 3.6 9.5H8.4C8 9 9 5.5 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M8.6 12.5L6 16l3 -.8M15.4 12.5L18 16l-3 -.8M10.5 15.5l1.5 4 1.5-4"/>' },
-    { id: "mail", name: "Mail", url: "https://mail.chausima.com/", bg: "#C2412D", hosts: ["mail.chausima.com"],
+    { id: "mail", name: "Mail", url: "https://mail.chausima.com/", bg: "#E0432E", hosts: ["mail.chausima.com"],
       icon: '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4.5 7l7.5 6 7.5-6"/>' },
-    { id: "write", name: "Write", url: "https://suite.civilinitiatives.org/write/", bg: "#33408F", path: "/write",
+    { id: "write", name: "Write", url: "https://suite.civilinitiatives.org/write/", bg: "#3554D1", path: "/write",
       icon: '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15h6M9.5 18h4"/>' },
-    { id: "grid", name: "Grid", url: "https://suite.civilinitiatives.org/grid/", bg: "#2B7A64", path: "/grid",
+    { id: "grid", name: "Grid", url: "https://suite.civilinitiatives.org/grid/", bg: "#16916B", path: "/grid",
       icon: '<rect x="4.5" y="4.5" width="15" height="15" rx="1.5"/><path d="M4.5 9.5h15M4.5 14.5h15M9.5 4.5v15M14.5 4.5v15"/>' },
-    { id: "present", name: "Present", url: "https://suite.civilinitiatives.org/present/", bg: "#E39B2D", path: "/present",
+    { id: "present", name: "Present", url: "https://suite.civilinitiatives.org/present/", bg: "#F2A33A", path: "/present",
       icon: '<rect x="3.5" y="5" width="17" height="11" rx="1.5"/><path d="M12 16v3.5M8.5 19.5h7"/>' },
-    { id: "notebook", name: "Notebook", url: "https://suite.civilinitiatives.org/notebook/", bg: "#7A3D73", path: "/notebook",
+    { id: "notebook", name: "Notebook", url: "https://suite.civilinitiatives.org/notebook/", bg: "#8B3F9E", path: "/notebook",
       icon: '<path d="M6 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14A1.5 1.5 0 0 1 17 20.5H6z"/><path d="M9 3.5v17M11.5 8h4.5M11.5 11h4.5"/>' },
     { id: "draw", name: "Draw", url: "https://suite.civilinitiatives.org/draw/", bg: "#B8506A", path: "/draw",
       icon: '<path d="M4 20l1.2-4.2L15.5 5.5l3 3L8.2 18.8z"/><path d="M13.5 7.5l3 3"/>' },
@@ -37,7 +37,7 @@
       icon: '<path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z"/><path d="M18 15l.9 2.1 2.1.9-2.1.9L18 21l-.9-2.1-2.1-.9 2.1-.9z"/>' },
     { id: "account", name: "Account", url: "https://chausima.com/account/", bg: "#5D6B4E", cpath: "/account",
       icon: '<circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.2-3.4 4-5 7-5s5.8 1.6 7 5"/>' },
-    { id: "chausima", name: "Chausima", url: "https://chausima.com/", bg: "#1F1A2E", hosts: ["chausima.com", "www.chausima.com"],
+    { id: "chausima", name: "Chausima", url: "https://chausima.com/", bg: "#111113", hosts: ["chausima.com", "www.chausima.com"],
       icon: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5S14.5 17.9 12 20.5C9.5 17.9 8.4 15.1 8.4 12S9.5 6.1 12 3.5z"/>' }
   ];
 
@@ -58,10 +58,10 @@
 .btn:hover{background:var(--hover)}\
 .btn:focus-visible{outline:3px solid var(--focus);outline-offset:1px}\
 .btn svg{width:22px;height:22px;fill:currentColor}\
-.panel{position:fixed;z-index:2147483000;width:340px;max-width:calc(100vw - 16px);max-height:min(560px,calc(100vh - 80px));overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 60px -20px rgba(31,26,46,.45),0 2px 6px rgba(0,0,0,.06);padding:14px 10px 6px;font:14px/1.3 "Atkinson Hyperlegible",system-ui,-apple-system,Segoe UI,sans-serif;transform-origin:top right;animation:pop .14s ease-out}\
+.panel{position:fixed;z-index:2147483000;width:340px;max-width:calc(100vw - 16px);max-height:min(560px,calc(100vh - 80px));overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.06);padding:14px 10px 6px;font:14px/1.3 Inter,system-ui,-apple-system,Segoe UI,sans-serif;transform-origin:top right;animation:pop .14s ease-out}\
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}\
 @media (prefers-reduced-motion:reduce){.panel{animation:none}}\
-.air{margin:0 10px 10px;font:700 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}\
+.air{margin:0 10px 10px;font:700 11px/1 Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans Devanagari,Noto Sans Gujarati,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}\
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:18px;padding:2px}\
 a{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 10px;border-radius:14px;color:var(--ink);text-decoration:none;text-align:center;font-weight:700}\
 a:hover{background:var(--hover)}\
@@ -76,8 +76,8 @@ a[aria-current="page"] .nm{font-weight:700}\
 ';
   function vars(dark) {
     return dark
-      ? ":host{--card:#1E1A29;--well:#15121D;--line:#332D44;--ink:#F6F0E5;--soft:#ACA4B8;--hover:rgba(255,255,255,.07);--focus:#A9B3EA;--red:#D24E38;--blue:#7D8BE0}"
-      : ":host{--card:#FFFCF6;--well:#F3ECDF;--line:#E3D8C5;--ink:#1F1A2E;--soft:#655F70;--hover:rgba(31,26,46,.06);--focus:#33408F;--red:#C2412D;--blue:#33408F}";
+      ? ":host{--card:#17171A;--well:#0C0C0E;--line:#2C2C31;--ink:#F5F5F7;--soft:#A1A1A8;--hover:rgba(255,255,255,.07);--focus:#9DB1FF;--red:#F05A44;--blue:#7D8BE0}"
+      : ":host{--card:#FFFFFF;--well:#F3ECDF;--line:#E3E3E8;--ink:#111113;--soft:#6E6E73;--hover:rgba(0,0,0,.06);--focus:#3554D1;--red:#E0432E;--blue:#3554D1}";
   }
   function isDark() {
     var t = document.documentElement.getAttribute("data-theme");

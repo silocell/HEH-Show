@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SK OS - every app you use, one free desktop</title>
 <meta name="description" content="SK OS is a free Linux desktop that looks like Windows and runs Windows programs, Android apps, Linux software and Steam games side by side on the PC you already own.">
-<meta name="theme-color" content="#15121D">
+<meta name="theme-color" content="#0C0C0E">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#15121D;--bg2:#1B1726;--card:#1F1A2B;--card2:#252033;--line:#ffffff14;--text:#EDE7DC;--soft:#B5ADC0;--dim:#8A8296;
-  --kumkum:#C2412D;--kumkum-hi:#E0634D;--marigold:#E9A23B;--jade:#4FA88E;--indigo:#7D8BE0;--plum:#B26CA8;
-  --display:"Fraunces",Georgia,serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;color-scheme:dark;
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root{--bg:#0C0C0E;--bg2:#1B1726;--card:#1F1A2B;--card2:#252033;--line:#ffffff14;--text:#EDE7DC;--soft:#B5ADC0;--dim:#8A8296;
+  --kumkum:#E0432E;--kumkum-hi:#E0634D;--marigold:#E9A23B;--jade:#4FA88E;--indigo:#7D8BE0;--plum:#B26CA8;
+  --display:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans Devanagari,Noto Sans Gujarati,system-ui,sans-serif;--body:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans Devanagari,Noto Sans Gujarati,system-ui,sans-serif;color-scheme:dark;
+  --grain:none}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.6 var(--body);color:var(--text);background:var(--bg);background-image:var(--grain);overflow-x:hidden}
 a{color:#F2B9A9}
-h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;color:#FBF6EE}
-.g{color:var(--marigold);font-style:italic;font-weight:500}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;color:#F4F4F5}
+.g{color:#A1A1A8;font-style:normal}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:#15121Dd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font:600 21px var(--display);color:#FBF6EE;text-decoration:none;letter-spacing:-.02em}
+.brand{display:flex;align-items:center;gap:10px;font:600 21px var(--display);color:#F4F4F5;text-decoration:none;letter-spacing:-.02em}
 .brand svg{width:32px;height:32px}
 .brand small{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-left:1px solid #4a4358;padding-left:10px}
 nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px}
@@ -34,7 +34,7 @@ nav .links a{color:var(--soft);text-decoration:none}nav .links a:hover{color:#ff
 /* hero */
 .hero{position:relative;padding:72px 0 40px;overflow:hidden}
 .glow{position:absolute;inset:-200px -200px auto;height:900px;pointer-events:none;
-  background:radial-gradient(560px 380px at 72% 26%,#C2412D33,transparent),radial-gradient(520px 380px at 22% 8%,#7A3D7333,transparent),radial-gradient(500px 300px at 50% 60%,#33408F26,transparent)}
+  background:none}
 .hills{display:none}
 .kicker{color:var(--marigold);font:700 13px var(--body);letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
 h1{font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-.035em;margin:0 0 20px}
@@ -47,44 +47,44 @@ section{position:relative;padding:96px 0}
 section+section{border-top:1px solid var(--line)}
 /* the desktop preview */
 .desk{position:relative;margin:56px auto 0;max-width:1000px;aspect-ratio:16/9.4;border-radius:18px;overflow:hidden;
-  background:radial-gradient(120% 90% at 18% 8%,#C2412D 0,#7A3D73 42%,#33408F 76%,#1F1A2E 100%);box-shadow:0 50px 120px -30px #000c,0 0 0 1px #ffffff1f;transform:perspective(1600px) rotateX(5deg);transform-origin:50% 100%}
-.win{position:absolute;border-radius:11px;overflow:hidden;background:#FFFCF6;box-shadow:0 18px 50px #0008,0 0 0 1px #0000001a;font-size:clamp(7px,1.05vw,12px);color:#2E2A3A}
-.win .tb{height:2.4em;background:#EFE7D8;display:flex;align-items:center;padding:0 .8em;gap:.5em;color:#6E6878;font-weight:700}
-.win .tb i{margin-left:auto;display:flex;gap:.45em}.win .tb i b{width:.9em;height:.9em;border-radius:50%;background:#d6c9b3}.win .tb i b:last-child{background:#C2412D}
-.term{background:#1F1A2E;color:#E7E0D4;font-family:ui-monospace,Menlo,Consolas,monospace;padding:.9em;line-height:1.45;white-space:pre}
+  background:linear-gradient(180deg,#2C2C31 0%,#141416 100%);box-shadow:0 50px 120px -30px #000c,0 0 0 1px #ffffff1f;transform:perspective(1600px) rotateX(5deg);transform-origin:50% 100%}
+.win{position:absolute;border-radius:11px;overflow:hidden;background:#FFFFFF;box-shadow:0 18px 50px #0008,0 0 0 1px #0000001a;font-size:clamp(7px,1.05vw,12px);color:#1D1D1F}
+.win .tb{height:2.4em;background:#EDEDF0;display:flex;align-items:center;padding:0 .8em;gap:.5em;color:#6E6878;font-weight:700}
+.win .tb i{margin-left:auto;display:flex;gap:.45em}.win .tb i b{width:.9em;height:.9em;border-radius:50%;background:#C2C2C7}.win .tb i b:last-child{background:#E0432E}
+.term{background:#111113;color:#E5E5EA;font-family:ui-monospace,Menlo,Consolas,monospace;padding:.9em;line-height:1.45;white-space:pre}
 .term .p{color:#8fd1b8}.term .h{color:#F2B96B}
-.files{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;padding:1em;background:#FFFCF6}
-.files div{text-align:center;color:#4a4458}.files div:before{content:"";display:block;height:2.8em;margin:0 auto .3em;width:3.4em;border-radius:.35em;background:linear-gradient(#F2C063,#E39B2D)}
-.files div.f:before{background:linear-gradient(#FFFCF6,#E3D8C5);width:2.6em;border:1px solid #D5C7AF}
-.phone{position:absolute;border-radius:16px;overflow:hidden;background:#1F1A2E;box-shadow:0 18px 50px #0009,0 0 0 1px #ffffff1a;padding:1.2em .9em;display:grid;grid-template-columns:repeat(3,1fr);gap:.9em;font-size:clamp(7px,1vw,11px)}
+.files{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;padding:1em;background:#FFFFFF}
+.files div{text-align:center;color:#4a4458}.files div:before{content:"";display:block;height:2.8em;margin:0 auto .3em;width:3.4em;border-radius:.35em;background:linear-gradient(#F2C063,#F2A33A)}
+.files div.f:before{background:linear-gradient(#FFFFFF,#E3E3E8);width:2.6em;border:1px solid #D2D2D7}
+.phone{position:absolute;border-radius:16px;overflow:hidden;background:#111113;box-shadow:0 18px 50px #0009,0 0 0 1px #ffffff1a;padding:1.2em .9em;display:grid;grid-template-columns:repeat(3,1fr);gap:.9em;font-size:clamp(7px,1vw,11px)}
 .phone span{aspect-ratio:1;border-radius:28%;display:block}
-.game,.shot.game{background:linear-gradient(180deg,#F2B96B 0%,#C2412D 38%,#4a1f3f 72%);position:relative}
+.game,.shot.game{background:linear-gradient(180deg,#F2B96B 0%,#E0432E 38%,#4a1f3f 72%);position:relative}
 .game:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:
-  radial-gradient(60% 80% at 30% 100%,#1F1A2E 60%,transparent 61%),radial-gradient(50% 70% at 80% 100%,#2a1d36 60%,transparent 61%)}
+  radial-gradient(60% 80% at 30% 100%,#111113 60%,transparent 61%),radial-gradient(50% 70% at 80% 100%,#2a1d36 60%,transparent 61%)}
 .taskbar{position:absolute;left:50%;transform:translateX(-50%);bottom:2.4%;height:7.5%;background:#15121Dc4;display:flex;align-items:center;gap:1.4%;padding:0 1.6%;border-radius:12px;backdrop-filter:blur(6px);border:1px solid #ffffff14;min-width:46%}
 .taskbar span{height:62%;aspect-ratio:1;border-radius:24%;background:#ffffff1f}.taskbar span.on{background:#E39B2D88;box-shadow:inset 0 -3px 0 #F2C063}
-.taskbar .start{background:#C2412D}
+.taskbar .start{background:#E0432E}
 .taskbar em{margin-left:auto;color:#EDE7DC;font-style:normal;font-size:clamp(8px,1.1vw,13px)}
 .chip{position:absolute;left:4%;bottom:13%;background:#15121Dcc;color:#fff;border-radius:999px;padding:.4em 1em;font-size:clamp(9px,1.1vw,13px)}
 /* app worlds */
 .two{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}
 .tabs button{border:0;border-radius:999px;padding:8px 16px;font:700 15px var(--body);background:#ffffff10;color:var(--soft);cursor:pointer}
-.tabs button.on{background:#F7F1E6;color:#1F1A2E}
+.tabs button.on{background:#F5F5F7;color:#111113}
 .tabtext{min-height:150px}.tabtext p{color:var(--soft);margin:0 0 10px}
 .ext{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ext code{background:#ffffff10;border-radius:6px;padding:2px 8px;font-size:14px;color:#EDE7DC}
-.shot{position:relative;aspect-ratio:16/10.5;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 80% 0%,#7A3D73 0,#33408F 55%,#1F1A2E 100%);box-shadow:0 30px 80px #0009,0 0 0 1px #ffffff1f}
+.shot{position:relative;aspect-ratio:16/10.5;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#2C2C31 0%,#17171A 100%);box-shadow:0 30px 80px #0009,0 0 0 1px #ffffff1f}
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:44px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .card h3{margin:12px 0 6px;font-size:21px}.card p{margin:0;color:var(--soft);font-size:15.5px}
 .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#C2412D22;color:#F2B9A9}
-.grid .card:nth-child(5n+2) .ico{background:#E39B2D22;color:#F2C063}.grid .card:nth-child(5n+3) .ico{background:#2B7A6433;color:#7FC7AE}.grid .card:nth-child(5n+4) .ico{background:#33408F44;color:#A9B3EA}.grid .card:nth-child(5n+5) .ico{background:#7A3D7344;color:#E0A6D6}
+.grid .card:nth-child(5n+2) .ico{background:#E39B2D22;color:#F2C063}.grid .card:nth-child(5n+3) .ico{background:#2B7A6433;color:#7FC7AE}.grid .card:nth-child(5n+4) .ico{background:#33408F44;color:#9DB1FF}.grid .card:nth-child(5n+5) .ico{background:#7A3D7344;color:#E0A6D6}
 /* big numbers */
 .big{font-family:var(--display);font-size:clamp(96px,17vw,220px);font-weight:600;line-height:.9;letter-spacing:-.04em;margin:10px 0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:40px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:left}
-.stat b{display:block;font:600 44px/1 var(--display);color:#FBF6EE;margin-bottom:6px}.stat span{color:var(--soft);font-size:15px}
+.stat b{display:block;font:600 44px/1 var(--display);color:#F4F4F5;margin-bottom:6px}.stat span{color:var(--soft);font-size:15px}
 .strike{text-decoration:line-through;color:var(--dim)}
 /* apps list */
 .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--soft);margin:20px 0}
@@ -95,13 +95,13 @@ section+section{border-top:1px solid var(--line)}
 .tags span{background:#ffffff0a;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px;color:#EDE7DC}
 .tags span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--c,#4FA88E)}
 /* price */
-.price{max-width:560px;margin:40px auto 0;text-align:left;background:#F7F1E6;color:#2E2A3A;border-radius:24px;padding:32px;box-shadow:0 40px 90px -30px #000}
-.price .amt{font:600 76px/1 var(--display);color:#1F1A2E;letter-spacing:-.03em}.price ul{list-style:none;padding:0;margin:18px 0 22px}
-.price li{margin:8px 0;color:#2E2A3A}.price li:before{content:"\2713";color:#2B7A64;font-weight:800;margin-right:10px}
+.price{max-width:560px;margin:40px auto 0;text-align:left;background:#F5F5F7;color:#1D1D1F;border-radius:24px;padding:32px;box-shadow:0 40px 90px -30px #000}
+.price .amt{font:600 76px/1 var(--display);color:#111113;letter-spacing:-.03em}.price ul{list-style:none;padding:0;margin:18px 0 22px}
+.price li{margin:8px 0;color:#1D1D1F}.price li:before{content:"\2713";color:#16916B;font-weight:800;margin-right:10px}
 .price .status{color:#6E6878}
 /* faq */
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0}
-summary{cursor:pointer;font:600 19px var(--display);color:#FBF6EE;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary{cursor:pointer;font:600 19px var(--display);color:#F4F4F5;list-style:none;display:flex;justify-content:space-between;gap:10px}
 summary:after{content:"+";color:var(--marigold);font-size:22px;line-height:1}details[open] summary:after{content:"\2212"}
 details p{color:var(--soft);margin:10px 0 0}
 ol.steps{color:var(--soft);max-width:720px;margin:24px auto 0;text-align:left}ol.steps li{margin:8px 0}ol.steps b{color:var(--text)}
@@ -115,16 +115,16 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);fon
 <body>
 <nav><div class="wrap">
   <a class="brand" href="/os/">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#C2412D"/>
-  <path d="M22.5 30 C18 20 17.5 9 21.5 6.5 C25.5 4.5 28.5 15 28 29 Z" fill="#1F1A2E"/>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E0432E"/>
+  <path d="M22.5 30 C18 20 17.5 9 21.5 6.5 C25.5 4.5 28.5 15 28 29 Z" fill="#111113"/>
   <path d="M23.5 27 C21 20 20.8 12.5 22.8 10.6 C24.8 9.4 26.5 16.5 26.5 26.5 Z" fill="#F2B96B"/>
-  <path d="M36 29 C36.6 19 40 11 44.6 11 C49.2 11.3 47.4 18.6 42.2 22.8 C40.6 24.2 39.5 26.6 39.5 30 Z" fill="#1F1A2E"/>
+  <path d="M36 29 C36.6 19 40 11 44.6 11 C49.2 11.3 47.4 18.6 42.2 22.8 C40.6 24.2 39.5 26.6 39.5 30 Z" fill="#111113"/>
   <path d="M38 27 C38.8 20 41.5 14.4 44.3 14.2 C46.6 14.5 45.2 18.5 42 21.1 C40.6 22.2 39.5 24.3 39.5 27 Z" fill="#F2B96B"/>
-  <ellipse cx="32" cy="41" rx="17" ry="15" fill="#1F1A2E"/>
-  <path d="M32 31 C25 31 21 35 21 40 C21 45.5 25.6 49 32 49 C38.4 49 43 45.5 43 40 C43 35 39 31 32 31 Z" fill="#F7F1E6"/>
-  <ellipse cx="27.4" cy="38.6" rx="2.3" ry="2.9" fill="#1F1A2E"/><ellipse cx="36.6" cy="38.6" rx="2.3" ry="2.9" fill="#1F1A2E"/>
+  <ellipse cx="32" cy="41" rx="17" ry="15" fill="#111113"/>
+  <path d="M32 31 C25 31 21 35 21 40 C21 45.5 25.6 49 32 49 C38.4 49 43 45.5 43 40 C43 35 39 31 32 31 Z" fill="#F5F5F7"/>
+  <ellipse cx="27.4" cy="38.6" rx="2.3" ry="2.9" fill="#111113"/><ellipse cx="36.6" cy="38.6" rx="2.3" ry="2.9" fill="#111113"/>
   <circle cx="28.1" cy="37.6" r=".85" fill="#fff"/><circle cx="37.3" cy="37.6" r=".85" fill="#fff"/>
-  <path d="M30.2 42.2 h3.6 c0 1.4 -.9 2.1 -1.8 2.1 s-1.8 -.7 -1.8 -2.1z" fill="#E39B2D"/></svg>
+  <path d="M30.2 42.2 h3.6 c0 1.4 -.9 2.1 -1.8 2.1 s-1.8 -.7 -1.8 -2.1z" fill="#F2A33A"/></svg>
     SK OS<small>by Chausima</small></a>
   <div class="links"><a href="#apps">Apps</a><a href="#games">Games</a><a href="#features">Features</a><a href="#supported">What runs</a><a href="#faq">FAQ</a></div>
   <a class="pill" href="#download">Download</a>
@@ -159,8 +159,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);fon
         <div class="game" style="aspect-ratio:16/7"></div>
       </div>
       <div class="phone" style="left:72%;top:44%;width:17%">
-        <span style="background:#2B7A64"></span><span style="background:#33408F"></span><span style="background:#E39B2D"></span>
-        <span style="background:#7A3D73"></span><span style="background:#C2412D"></span><span style="background:#F2C063"></span>
+        <span style="background:#16916B"></span><span style="background:#3554D1"></span><span style="background:#F2A33A"></span>
+        <span style="background:#8B3F9E"></span><span style="background:#E0432E"></span><span style="background:#F2C063"></span>
       </div>
       <div class="chip">Windows, Android and Linux - all together</div>
       <div class="taskbar"><span class="start"></span><span class="on"></span><span class="on"></span><span></span><span></span><em id="clock">10:00</em></div>
@@ -301,7 +301,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);fon
     text.innerHTML = "";
     var p = document.createElement("p"); p.textContent = t[1]; text.appendChild(p);
     var e = document.createElement("div"); e.className = "ext"; t[2].forEach(function (x) { var c = document.createElement("code"); c.textContent = x; e.appendChild(c); }); text.appendChild(e);
-    shot.innerHTML = '<div class="win" style="left:8%;top:10%;width:62%"><div class="tb"></div><div style="height:11em;background:linear-gradient(135deg,' + t[3] + '55,#1F1A2E)"></div></div>' +
+    shot.innerHTML = '<div class="win" style="left:8%;top:10%;width:62%"><div class="tb"></div><div style="height:11em;background:linear-gradient(135deg,' + t[3] + '55,#111113)"></div></div>' +
       '<div class="win" style="left:40%;top:40%;width:52%"><div class="tb"></div><div class="files"><div>Downloads</div><div class="f">' + t[2][0].slice(1) + ' app</div><div>Games</div><div class="f">' + (t[2][1] || t[2][0]).slice(1) + '</div></div></div>' +
       '<div class="chip">' + t[0] + ' app, in its own window</div><div class="taskbar"><span class="start"></span><span class="on"></span><span class="on"></span><span></span><em>' + c.textContent + '</em></div>';
     shot.querySelector(".tb").textContent = t[0] + " app";

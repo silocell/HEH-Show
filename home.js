@@ -21,16 +21,16 @@
   }
 
   var APPS = [
-    ["Mail", "https://mail.chausima.com/", "#C2412D", '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4.5 7l7.5 6 7.5-6"/>'],
-    ["Suite", "https://suite.chausima.com/", "#33408F", '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15h6M9.5 18h4"/>'],
-    ["Design", "https://design.chausima.com/", "#E39B2D", '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.8-1.8 0-1.2-1-1.6-1-2.6 0-1 .8-1.6 1.8-1.6h2.1a3.8 3.8 0 0 0 3.8-3.8C20.5 6.9 16.7 3.5 12 3.5z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/>'],
-    ["HWL AI", "https://hwlai.civilinitiatives.org/", "#7A3D73", '<path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z"/>'],
-    ["Send", "https://send.chausima.com/", "#2B7A64", '<path d="M4 12l15.5-7.5L16 20l-4-6z"/><path d="M12 14l7.5-9.5"/>'],
+    ["Mail", "https://mail.chausima.com/", "#E0432E", '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4.5 7l7.5 6 7.5-6"/>'],
+    ["Suite", "https://suite.chausima.com/", "#3554D1", '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15h6M9.5 18h4"/>'],
+    ["Design", "https://design.chausima.com/", "#F2A33A", '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.8-1.8 0-1.2-1-1.6-1-2.6 0-1 .8-1.6 1.8-1.6h2.1a3.8 3.8 0 0 0 3.8-3.8C20.5 6.9 16.7 3.5 12 3.5z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/>'],
+    ["HWL AI", "https://hwlai.civilinitiatives.org/", "#8B3F9E", '<path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z"/>'],
+    ["Send", "https://send.chausima.com/", "#16916B", '<path d="M4 12l15.5-7.5L16 20l-4-6z"/><path d="M12 14l7.5-9.5"/>'],
     ["Board", "https://board.chausima.com/", "#A8502F", '<rect x="3.5" y="4.5" width="17" height="12" rx="1.5"/><path d="M7 13l3-3 2.5 2L16 8.5M9 20l3-3.5 3 3.5"/>'],
     ["SK Code", "https://games.civilinitiatives.org/editor/", "#3F7FA6", '<path d="M8.5 9C7 6 7 3 8.3 2.5S10.8 4 11 8.5M15.5 9C17 6 17 3 15.7 2.5S13.2 4 13 8.5"/><ellipse cx="12" cy="15" rx="6.5" ry="6.5"/><path d="M9.5 15.5l-1.5 1.5 1.5 1.5M14.5 15.5l1.5 1.5-1.5 1.5"/>'],
     ["CTube", "/ctube/", "#9B3B6E", '<rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>'],
     ["HWL Browser", "https://net.chausima.com/", "#B86A2E", '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5S14.5 17.9 12 20.5C9.5 17.9 8.4 15.1 8.4 12S9.5 6.1 12 3.5z"/>'],
-    ["Launchpad", "https://civilinitiatives.org/", "#1F1A2E", '<path d="M12 3c3 2.5 4 6 3.6 9.5H8.4C8 9 9 5.5 12 3z"/><path d="M8.6 12.5L6 16l3-.8M15.4 12.5L18 16l-3-.8"/>'],
+    ["Launchpad", "https://civilinitiatives.org/", "#111113", '<path d="M12 3c3 2.5 4 6 3.6 9.5H8.4C8 9 9 5.5 12 3z"/><path d="M8.6 12.5L6 16l3-.8M15.4 12.5L18 16l-3-.8"/>'],
     ["@account", "/account/", "#5D6B4E", '<circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.2-3.4 4-5 7-5s5.8 1.6 7 5"/>']
   ];
   function drawApps() {
