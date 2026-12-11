@@ -33,7 +33,7 @@
     ["Send", "https://send.chausima.com/", "arrow", "#16916B", "files transfer share big"],
     ["Board", "https://board.chausima.com/", "brush", "#A8502F", "whiteboard draw together"],
     ["SK Code", "https://games.civilinitiatives.org/editor/", "rabbit", "#3F7FA6", "scratch games make code blocks"],
-    ["SK OS", "/os/", "window", "#111113", "download operating system linux windows"],
+    ["Spire OS", "/os/", "window", "#111113", "download operating system linux windows"],
     ["Homework Launchpad", "https://civilinitiatives.org/", "rocket", "#3554D1", "school homework launchpad"],
     ["Safe Search", "/s-web/", "shield", "#16916B", "children kids safe"],
     ["Chausima Account", "/account/", "user", "#5D6B4E", "sign in settings profile password"]

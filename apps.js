@@ -25,6 +25,8 @@
       icon: '<path d="M4 20l1.2-4.2L15.5 5.5l3 3L8.2 18.8z"/><path d="M13.5 7.5l3 3"/>' },
     { id: "forms", name: "Forms", url: "https://suite.civilinitiatives.org/forms/", bg: "#5D4E8C", path: "/forms",
       icon: '<rect x="5" y="3.5" width="14" height="17" rx="1.5"/><circle cx="9" cy="9" r="1"/><circle cx="9" cy="13" r="1"/><path d="M11.5 9h4.5M11.5 13h4.5"/>' },
+    { id: "studio", name: "SK Studio", url: "https://chausima.com/studio/", bg: "#3554D1", path: "/studio",
+      icon: '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>' },
     { id: "send", name: "Send", url: "https://send.chausima.com/", bg: "#3F7FA6", hosts: ["send.chausima.com"],
       icon: '<path d="M4 12l15.5-7.5L16 20l-4-6z"/><path d="M12 14l7.5-9.5"/>' },
     { id: "board", name: "Board", url: "https://board.chausima.com/", bg: "#A8502F", hosts: ["board.chausima.com"],

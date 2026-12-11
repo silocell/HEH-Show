@@ -158,7 +158,7 @@
     var h = new Date().getHours(), k = h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
     g.textContent = T(k) + (firstName ? ", " + firstName : "");
   }
-  /* Today on Chausima: real things only (SK OS's build, what's popular on CTube, what's new) */
+  /* Today on Chausima: real things only (Spire OS's build, what's popular on CTube, what's new) */
   var IC = {
     os: '<rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/>',
     tube: '<rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>',
@@ -173,7 +173,7 @@
     var os = todayData.os, v = todayData.tube, html = "";
     if (os && os.state === "ready") html += row("/os/", "var(--indigo)", IC.os, T("osReady"), T("osReadySub", { s: (os.size / 1073741824).toFixed(1) }));
     else if (os && os.state === "building") html += row("/os/", "var(--indigo)", IC.os, T("osBuilding"), os.eta ? T("osEta", { t: new Date(os.eta).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }) : os.stage || "");
-    else html += row("/os/", "var(--indigo)", IC.os, "SK OS", T("osAbout"));
+    else html += row("/os/", "var(--indigo)", IC.os, "Spire OS", T("osAbout"));
     if (v) html += row("/ctube/#v=" + v.id, "var(--plum)", IC.tube, T("popularCtube"), v.t);
     html += row("https://mail.chausima.com/", "var(--kumkum)", IC.mail, T("mailNew"), T("mailNewSub"));
     box.innerHTML = html;

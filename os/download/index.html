@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Downloading SK OS</title>
+<title>Downloading Spire OS</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0C0C0E">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -40,17 +40,20 @@ a{color:#F2B9A9}
 .bar{height:8px;border-radius:4px;background:#ffffff14;overflow:hidden;margin:18px auto;max-width:360px}
 .bar i{display:block;height:100%;width:40%;background:var(--accent);border-radius:4px;animation:slide 1.4s ease-in-out infinite}
 @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-ol{text-align:left}</style>
+ol{text-align:left}
+.dlbtn{display:inline-block;background:#F5F5F7;color:#111113;font-weight:600;text-decoration:none;border-radius:999px;padding:13px 26px;font-size:17px}
+.dlbtn:hover{opacity:.88}</style>
 </head>
 <body>
 <main>
 <div class="box">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="logo" role="img" aria-label="SK OS by Chausima Systems"><rect width="48" height="48" rx="11" fill="#E0432E"/><path fill="none" stroke="#FFFFFF" stroke-width="6" d="M33.2 15.6A12.5 12.5 0 1 0 33.2 32.4"/><rect x="29.5" y="20.5" width="7" height="7" rx="1.6" fill="#FFFFFF"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="logo" role="img" aria-label="Spire OS"><rect width="48" height="48" rx="11" fill="#111113"/><path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" d="M24 6.5 29.6 32H18.4Z"/><rect x="14.5" y="35" width="19" height="5.5" rx="1.6" fill="#E0432E"/><rect class="edge" x=".6" y=".6" width="46.8" height="46.8" rx="10.4" fill="none" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 
   <h1 id="head" style="font-size:40px">Your download is starting...</h1>
-  <p class="lead" id="sub" style="margin:0 auto">SK OS is about 3 GB, so it can take a while. You can keep this page open.</p>
+  <p class="lead" id="sub" style="margin:0 auto">Spire OS is about 3 GB, so it can take a while. You can keep this page open.</p>
   <div class="bar" id="bar"><i></i></div>
-  <p class="small" id="manual">If it doesn't start, <a id="link" href="#">click here to download it</a>.</p>
+  <p id="manual" style="margin:22px 0 6px"><a id="link" class="dlbtn" href="#">Download Spire OS</a></p>
+  <p class="small" id="hint">If the download doesn't start by itself, tap the button.</p>
   <p class="small" id="sum"></p>
 </div>
 <h2>While it downloads</h2>
@@ -58,9 +61,9 @@ ol{text-align:left}</style>
   <li><b>Get a USB stick</b> of 8 GB or more (it will be erased).</li>
   <li><b>Write the ISO to it</b> with <a href="https://rufus.ie" rel="noopener">Rufus</a>, <a href="https://etcher.balena.io" rel="noopener">balenaEtcher</a> or <a href="https://www.ventoy.net" rel="noopener">Ventoy</a>.</li>
   <li><b>Boot from the stick</b> (boot-menu key: often F12, F11, Esc or F8; turn off Secure Boot if it won't start).</li>
-  <li><b>Try SK OS</b>, then double-click <b>Install SK OS</b> on the desktop when you're ready. Back up first.</li>
+  <li><b>Try Spire OS</b>, then double-click <b>Install Spire OS</b> on the desktop when you're ready. Back up first.</li>
 </ol>
-<p class="small"><a href="/os/">&larr; Back to SK OS</a></p>
+<p class="small"><a href="/os/">&larr; Back to Spire OS</a></p>
 </main>
 <script>
 (function () {
@@ -69,17 +72,17 @@ ol{text-align:left}</style>
   var $ = function (id) { return document.getElementById(id); };
   fetch(BASE + "status.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
     if (!s.iso) {
-      $("head").textContent = s.state === "building" ? "SK OS is still being built" : "SK OS isn't ready yet";
+      $("head").textContent = s.state === "building" ? "Spire OS is still being built" : "Spire OS isn't ready yet";
       $("sub").textContent = s.state === "building" ? "It's being made right now (" + (s.stage || "working") + ")" + (s.eta ? " and should be ready around " + when(s.eta) : "") + ". Please come back then." : "Please come back soon.";
       $("bar").hidden = true; $("manual").hidden = true; return;
     }
-    var url = BASE + s.iso;
+    var url = BASE + "sk-os-latest-amd64.iso";
     $("link").href = url; $("link").setAttribute("download", s.iso);
     if (s.sha256) $("sum").textContent = s.iso + " \u00b7 SHA-256 " + s.sha256;
-    // start the download without leaving this page
-    setTimeout(function () {
-      var f = document.createElement("iframe"); f.style.display = "none"; f.src = url; document.body.appendChild(f);
-    }, 900);
+    // start the download without leaving this page on computers; phones and iPads need the tap
+    var touch = /iP(ad|hone|od)|Android/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (touch) { $("head").textContent = "Spire OS is ready"; $("bar").hidden = true; $("hint").textContent = "It's for PCs: download it here, then copy it to a USB stick on a computer."; return; }
+    setTimeout(function () { location.href = url; }, 900);
   }).catch(function () {
     $("head").textContent = "Couldn't reach the download"; $("sub").textContent = "Check your connection and try again in a minute."; $("bar").hidden = true;
   });
