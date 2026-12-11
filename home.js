@@ -52,6 +52,7 @@
       w.className = "who"; w.removeAttribute("data-t"); w.innerHTML = "<i></i>"; w.firstChild.textContent = n.charAt(0).toUpperCase(); w.appendChild(document.createTextNode(n.split(" ")[0])); firstName = n.split(" ")[0]; greet();
     }).catch(function () {});
 
+  var SPARK = '<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.17em;margin-right:6px" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/></svg>';
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function strip(h) { var d = document.createElement("div"); d.innerHTML = String(h || ""); return d.textContent; }
   function aiUrl(q) { return "https://hwlai.civilinitiatives.org/" + (q ? "#q=" + encodeURIComponent(q.slice(0, 500)) : ""); }
@@ -63,7 +64,7 @@
     body.classList.add("found"); body.classList.remove("intro");
     document.title = q + " - " + (SAFE_MODE ? T("safeTitle") + " - " + brand() : brand());
     var res = $("res");
-    res.innerHTML = '<div class="aibox"><p>' + esc(T("explained")) + '</p><a class="ai" style="text-decoration:none" href="' + esc(aiUrl(q)) + '">✨ ' + esc(T("askAi")) + '</a></div><div class="rgrid"><div class="rmain"><p class="rh">' + esc(T("searching")) + '</p><div id="rw"></div></div><aside class="rside"><div id="rk"></div><div id="rv"></div></aside></div>';
+    res.innerHTML = '<div class="aibox"><p>' + esc(T("explained")) + '</p><a class="ai" style="text-decoration:none" href="' + esc(aiUrl(q)) + '">' + SPARK + esc(T("askAi")) + '</a></div><div class="rgrid"><div class="rmain"><p class="rh">' + esc(T("searching")) + '</p><div id="rw"></div></div><aside class="rside"><div id="rk"></div><div id="rv"></div></aside></div>';
     var found = 0, done = 0;
     var site = !SAFE_MODE && siteOf(q);
     if (site) {
@@ -91,7 +92,7 @@
       (f.channels || []).forEach(function (c) { ch[c.id] = c.name; });
       var v = (f.videos || []).map(function (x) { var t = (x.t + " " + x.d).toLowerCase(), sc = 0; words.forEach(function (w) { if (t.indexOf(w) >= 0) sc += x.t.toLowerCase().indexOf(w) >= 0 ? 3 : 1; }); return [sc, x]; })
         .filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 4);
-      if (v.length) { var s = sec("rv", T("videos")); v.forEach(function (x) { hit(s, "▶ " + x[1].t, "https://www.youtube-nocookie.com/embed/" + x[1].id, (ch[x[1].c] || "YouTube") + " · YouTube", (x[1].d || "").slice(0, 140)); }); }
+      if (v.length) { var s = sec("rv", T("videos")); v.forEach(function (x) { hit(s, x[1].t, "https://www.youtube-nocookie.com/embed/" + x[1].id, (ch[x[1].c] || "YouTube") + " · YouTube", (x[1].d || "").slice(0, 140)); }); }
     }).catch(function () {}).then(fin);
     // Wikipedia in the chosen language (Safe Search in English uses Simple English Wikipedia)
     var w = window.ChzLang ? ChzLang.wiki() : "en";

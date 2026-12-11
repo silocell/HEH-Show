@@ -79,7 +79,7 @@ section+section{border-top:1px solid var(--line)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .card h3{margin:12px 0 6px;font-size:21px}.card p{margin:0;color:var(--soft);font-size:15.5px}
 .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#C2412D22;color:#F2B9A9}
-.grid .card:nth-child(5n+2) .ico{background:#E39B2D22}.grid .card:nth-child(5n+3) .ico{background:#2B7A6433}.grid .card:nth-child(5n+4) .ico{background:#33408F44}.grid .card:nth-child(5n+5) .ico{background:#7A3D7344}
+.grid .card:nth-child(5n+2) .ico{background:#E39B2D22;color:#F2C063}.grid .card:nth-child(5n+3) .ico{background:#2B7A6433;color:#7FC7AE}.grid .card:nth-child(5n+4) .ico{background:#33408F44;color:#A9B3EA}.grid .card:nth-child(5n+5) .ico{background:#7A3D7344;color:#E0A6D6}
 /* big numbers */
 .big{font-family:var(--display);font-size:clamp(96px,17vw,220px);font-weight:600;line-height:.9;letter-spacing:-.04em;margin:10px 0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:40px}
@@ -115,7 +115,16 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);fon
 <body>
 <nav><div class="wrap">
   <a class="brand" href="/os/">
-    <svg viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="15" fill="#C2412D"/><path d="M24 24 C20 12 20 5 24 4 C28 3 30 12 30 24Z M40 24 C44 12 44 5 40 4 C36 3 34 12 34 24Z" fill="#fff"/><ellipse cx="32" cy="38" rx="15" ry="14" fill="#fff"/><circle cx="27" cy="36" r="2.4" fill="#1F1A2E"/><circle cx="37" cy="36" r="2.4" fill="#1F1A2E"/><path d="M30 42 L32 44 L34 42Z" fill="#f08a24"/></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#C2412D"/>
+  <path d="M22.5 30 C18 20 17.5 9 21.5 6.5 C25.5 4.5 28.5 15 28 29 Z" fill="#1F1A2E"/>
+  <path d="M23.5 27 C21 20 20.8 12.5 22.8 10.6 C24.8 9.4 26.5 16.5 26.5 26.5 Z" fill="#F2B96B"/>
+  <path d="M36 29 C36.6 19 40 11 44.6 11 C49.2 11.3 47.4 18.6 42.2 22.8 C40.6 24.2 39.5 26.6 39.5 30 Z" fill="#1F1A2E"/>
+  <path d="M38 27 C38.8 20 41.5 14.4 44.3 14.2 C46.6 14.5 45.2 18.5 42 21.1 C40.6 22.2 39.5 24.3 39.5 27 Z" fill="#F2B96B"/>
+  <ellipse cx="32" cy="41" rx="17" ry="15" fill="#1F1A2E"/>
+  <path d="M32 31 C25 31 21 35 21 40 C21 45.5 25.6 49 32 49 C38.4 49 43 45.5 43 40 C43 35 39 31 32 31 Z" fill="#F7F1E6"/>
+  <ellipse cx="27.4" cy="38.6" rx="2.3" ry="2.9" fill="#1F1A2E"/><ellipse cx="36.6" cy="38.6" rx="2.3" ry="2.9" fill="#1F1A2E"/>
+  <circle cx="28.1" cy="37.6" r=".85" fill="#fff"/><circle cx="37.3" cy="37.6" r=".85" fill="#fff"/>
+  <path d="M30.2 42.2 h3.6 c0 1.4 -.9 2.1 -1.8 2.1 s-1.8 -.7 -1.8 -2.1z" fill="#E39B2D"/></svg>
     SK OS<small>by Chausima</small></a>
   <div class="links"><a href="#apps">Apps</a><a href="#games">Games</a><a href="#features">Features</a><a href="#supported">What runs</a><a href="#faq">FAQ</a></div>
   <a class="pill" href="#download">Download</a>
@@ -185,16 +194,16 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);fon
 <section id="features"><div class="wrap">
   <div class="center"><p class="kicker rv">Everything in its place</p><h2 class="rv">It feels like Windows.<br><span class="g">It works like Linux.</span></h2></div>
   <div class="grid">
-    <div class="card rv"><div class="ico">&#9638;</div><h3>Start menu &amp; taskbar</h3><p>Everything where your hands already expect it: menu bottom-left, open apps along the bar, clock and Wi-Fi bottom-right.</p></div>
-    <div class="card rv"><div class="ico">&#128722;</div><h3>Software</h3><p>Thousands of free apps from Flathub and Ubuntu, with one Install button. Updates when you choose.</p></div>
-    <div class="card rv"><div class="ico">&#128193;</div><h3>Files</h3><p>Your home, USB sticks, phones and your old Windows drive, all in one window with tabs.</p></div>
-    <div class="card rv"><div class="ico">&#8634;</div><h3>Go back</h3><p>Restore points with Timeshift: if an update or a tinker goes wrong, put the whole system back the way it was.</p></div>
-    <div class="card rv"><div class="ico">&#9986;</div><h3>Snip</h3><p>Grab the screen, a window or an area with Print Screen.</p></div>
-    <div class="card rv"><div class="ico">&#128200;</div><h3>Task manager</h3><p>See what's using your memory and processor, and close anything that's stuck.</p></div>
-    <div class="card rv"><div class="ico">&#127760;</div><h3>Firefox &amp; LibreOffice</h3><p>A real browser and a full office suite for documents and spreadsheets, already installed.</p></div>
-    <div class="card rv"><div class="ico">&#9881;</div><h3>Arch inside</h3><p>The best of both: Ubuntu keeps things steady, and a built-in Arch box brings the AUR and the newest packages. Apps you add land in your menu.</p></div>
-    <div class="card rv"><div class="ico">&#9635;</div><h3>SK Machines</h3><p>Run Windows 11 or another Linux in a window, with Secure Boot and TPM ready, snapshots and one-click start.</p></div>
-    <div class="card rv"><div class="ico">&#128274;</div><h3>Yours</h3><p>Administrator access with one password. Change the look, the menu, the kernel - anything.</p></div>
+    <div class="card rv"><div class="ico"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 16h17M6.5 18h2"/></svg></div><h3>Start menu &amp; taskbar</h3><p>Everything where your hands already expect it: menu bottom-left, open apps along the bar, clock and Wi-Fi bottom-right.</p></div>
+    <div class="card rv"><div class="ico"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h2.2l2.1 10.5h10.4l1.8-7.5H6.7"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg></div><h3>Software</h3><p>Thousands of free apps from Flathub and Ubuntu, with one Install button. Updates when you choose.</p></div>
+    <div class="card rv"><div class="ico"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4.5l2 2H19A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/></svg></div><h3>Files</h3><p>Your home, USB sticks, phones and your old Windows drive, all in one window with tabs.</p></div>
+    <div class="card rv"><div class="ico"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7.5L4.5 12 9 16.5"/><path d="M4.5 12h10a5 5 0 0 1 0 10h-1"/></svg></div><h3>Go back</h3><p>Restore points with Timeshift: if an update or a tinker goes wrong, put the whole system back the way it was.</p></div>
+    <div class="card rv"><div class="ico"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4L20 17M8.6 15.6L20 7"/></svg></div><h3>Snip</h3><p>Grab the screen, a window or an area with Print Screen.</p></div>
+    <div class="card rv"><div class="ico"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16M7 17v-5M11.5 17V7M16 17v-8"/></svg></div><h3>Task manager</h3><p>See what's using your memory and processor, and close anything that's stuck.</p></div>
+    <div class="card rv"><div class="ico"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5S14.5 17.9 12 20.5C9.5 17.9 8.4 15.1 8.4 12S9.5 6.1 12 3.5z"/></svg></div><h3>Firefox &amp; LibreOffice</h3><p>A real browser and a full office suite for documents and spreadsheets, already installed.</p></div>
+    <div class="card rv"><div class="ico"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4L6 18M18 18l-1.6-1.6M7.6 7.6L6 6"/></svg></div><h3>Arch inside</h3><p>The best of both: Ubuntu keeps things steady, and a built-in Arch box brings the AUR and the newest packages. Apps you add land in your menu.</p></div>
+    <div class="card rv"><div class="ico"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M6.5 6.8h.01M9 6.8h.01"/></svg></div><h3>SK Machines</h3><p>Run Windows 11 or another Linux in a window, with Secure Boot and TPM ready, snapshots and one-click start.</p></div>
+    <div class="card rv"><div class="ico"><svg class="ico-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-.18em;flex:none" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg></div><h3>Yours</h3><p>Administrator access with one password. Change the look, the menu, the kernel - anything.</p></div>
   </div>
 </div></section>
 
