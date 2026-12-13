@@ -3,58 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>π Finder · Chausima</title>
-<meta name="description" content="Draw a little picture and find it hidden in the digits of π.">
+<title>π Explorer · Chausima</title>
+<meta name="description" content="Find your birthday, a word or a drawing hidden in the digits of π. Work π out in your browser, or search hundreds of millions of digits from our server.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--bg:#09090B;--card:#141417;--line:#26262B;--ink:#F5F5F7;--soft:#9A9AA0;--on:#F5A524;--on2:#FFB940;--off:#1E1E23;--bit1:#C9C9CF;--bit0:#2A2A30}
+:root{--bg:#08080C;--card:#121218;--line:#24242C;--ink:#F5F5F7;--soft:#9A9AA6;--on:#F5A524;--on2:#FFBE4D;--off:#1C1C24;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
-header{display:flex;align-items:center;gap:10px;padding:14px 20px;max-width:1100px;margin:0 auto}
-header a.home{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
-header svg{width:28px;height:28px}header .sp{flex:1}header .small{color:var(--soft);font-size:14px;text-decoration:none}
-main{max-width:1100px;margin:0 auto;padding:8px 20px 60px}
-.hero{text-align:center;margin:18px 0 26px}
-.hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.04em;line-height:1.02;margin:0}
-.hero h1 b{color:var(--on)}
-.hero p{color:var(--soft);max-width:560px;margin:12px auto 0;font-size:17px}
-.stage{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;align-items:start}
-@media (max-width:820px){.stage{grid-template-columns:1fr}}
+[hidden]{display:none!important}button,select{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+header{display:flex;align-items:center;gap:10px;padding:14px 20px;max-width:1180px;margin:0 auto}
+header a.home{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}header svg{width:28px;height:28px}
+header .sp{flex:1}header .small{color:var(--soft);font-size:14px;text-decoration:none}
+main{max-width:1180px;margin:0 auto;padding:4px 20px 60px}
+.hero{text-align:center;margin:14px 0 18px}
+.brand{font:700 clamp(15px,2vw,18px) var(--mono);letter-spacing:.42em}.brand b{color:var(--on)}
+.hero h1{font-size:clamp(32px,5.6vw,56px);letter-spacing:-.04em;line-height:1.03;margin:10px 0 0}
+.hero p{color:var(--soft);max-width:600px;margin:10px auto 0;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:820px;margin:0 auto 16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{padding:12px 14px;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
+.stats b{display:block;font:700 clamp(17px,2.6vw,24px) var(--mono);color:var(--on);font-variant-numeric:tabular-nums}
+.stats span{font-size:12.5px;color:var(--soft)}
+@media (max-width:560px){.stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--line)}}
+.next{text-align:center;color:var(--soft);font-size:13px;margin:-6px 0 16px}
+.src{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 auto 18px;font-size:14px;color:var(--soft)}
+.seg{display:inline-flex;background:var(--off);border-radius:10px;padding:3px}.seg button{border:0;background:none;border-radius:8px;padding:7px 12px;font-weight:600;color:var(--soft);font-size:14px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.stage{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:20px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.label{font:700 12px "JetBrains Mono",monospace;letter-spacing:.22em;color:var(--soft);text-align:center;margin-bottom:14px}
-.sizes{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
-.sizes button{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:600 13px "JetBrains Mono",monospace;color:var(--soft)}
-.sizes button.on{border-color:var(--on);color:var(--on)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--off);border-radius:10px;padding:3px;margin-bottom:16px}
+.tabs button{border:0;background:none;border-radius:8px;padding:8px 4px;font-weight:600;color:var(--soft);font-size:14px}.tabs button.on{background:var(--card);color:var(--ink)}
+.label{font:700 12px var(--mono);letter-spacing:.22em;color:var(--soft);text-align:center;margin-bottom:14px}
+.field{width:100%;background:var(--off);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;font:700 clamp(24px,4.6vw,34px) var(--mono);letter-spacing:.12em;color:var(--on);outline:none;text-transform:uppercase}
+.field:focus{border-color:var(--on)}
+.sub{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;color:var(--soft);font-size:14px;flex-wrap:wrap}
+.sub input[type=date],.sub select{background:var(--off);border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--ink);font:inherit;color-scheme:dark}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chips button{background:var(--off);border:1px solid transparent;border-radius:999px;padding:5px 12px;font:600 13px var(--mono);color:var(--soft)}
+.chips button.on{border-color:var(--on);color:var(--on)}
 .grid{display:grid;gap:6px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
-.grid i{aspect-ratio:1;border-radius:6px;background:var(--off);transition:background .12s,transform .12s}
-.grid i.on{background:var(--on);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
-.grid i:hover{outline:2px solid rgba(245,165,36,.35)}
+.grid i{aspect-ratio:1;border-radius:6px;background:var(--off);transition:background .1s}.grid i.on{background:var(--on);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 .btns{display:flex;gap:10px;margin-top:16px}
-.btn{flex:1;border:0;border-radius:10px;padding:12px;font:700 14px "JetBrains Mono",monospace;letter-spacing:.14em}
-.btn.go{background:var(--on);color:#1A1205}.btn.go:hover{background:var(--on2)}.btn.go:disabled{opacity:.5;cursor:default}
-.btn.clear{background:none;color:var(--soft);border:1px solid var(--line)}
-.hint{color:var(--soft);font-size:13px;text-align:center;margin-top:12px;min-height:1.5em}
-.presets{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.presets button{background:var(--off);border:0;border-radius:8px;padding:6px 10px;font-size:13px;color:var(--soft)}
-.view{position:relative;min-height:520px;overflow:hidden;padding:0}
-canvas{display:block;width:100%;height:520px}
+.btn{flex:1;border:0;border-radius:10px;padding:12px;font:700 14px var(--mono);letter-spacing:.14em}
+.btn.go{background:var(--on);color:#1A1205}.btn.go:hover{background:var(--on2)}.btn.go:disabled{opacity:.45;cursor:default}
+.btn.line{background:none;color:var(--soft);border:1px solid var(--line)}
+.hint{color:var(--soft);font-size:13px;text-align:center;margin-top:12px}
+.check{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--soft);font-size:13px;margin-top:10px}
+.view{position:relative;padding:0;overflow:hidden;min-height:560px;background:#07070B}
+canvas{display:block;width:100%;height:560px;touch-action:none}
 .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none}
-.big{font:800 clamp(28px,4.6vw,46px)/1.05 Inter,sans-serif;letter-spacing:-.03em}
-.big .n{color:var(--on);font-variant-numeric:tabular-nums}
-.sub{color:var(--soft);margin-top:8px;font-size:15px;max-width:440px}
-.bar{width:260px;height:4px;border-radius:4px;background:var(--off);margin-top:16px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--on);transition:width .2s}
-.result{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,rgba(9,9,11,.92) 30%);display:none}
-.result.show{display:block}
-.result .big{font-size:clamp(22px,3.4vw,32px)}
-.digits{font:500 13px/1.6 "JetBrains Mono",monospace;color:var(--soft);word-break:break-all;margin-top:8px}
-.digits b{color:var(--on);font-weight:700}
-.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.row .btn{flex:none;padding:9px 14px;font-size:12px}
+.over .pi{font:400 96px/1 Georgia,"Times New Roman",serif}
+.over .st{color:var(--soft);margin-top:12px;font-size:15px;max-width:440px}
+.bar{width:260px;height:4px;border-radius:4px;background:var(--off);margin-top:16px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--on)}
+.con{position:absolute;left:14px;bottom:14px;right:14px;font:500 12px/1.6 var(--mono);color:var(--soft);pointer-events:none}
+.con .box{display:inline-block;background:rgba(8,8,12,.88);border:1px solid var(--line);border-left:3px solid var(--on);border-radius:8px;padding:8px 12px}
+.con b{color:var(--ink)}.con .y{color:var(--on)}
+.deep{position:absolute;left:0;right:0;top:74%;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
+.deep.show{opacity:1}.deep span{display:inline-block;background:#E0432E;color:#fff;font:800 clamp(18px,3vw,26px) Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;padding:2px 10px;border-radius:6px}
+.tools{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+.tools button{background:rgba(8,8,12,.85);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:600 12px var(--mono);color:var(--soft)}
+.look{display:grid;gap:12px}.look .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;color:var(--soft);font-size:14px}
+.look input[type=number]{width:160px;background:var(--off);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);font:600 14px var(--mono)}
+.look input[type=range]{width:180px;accent-color:var(--on)}
+.compute{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.compute h2{font:700 15px var(--mono);letter-spacing:.32em;margin:0;text-align:center}.compute h2 b{color:var(--on)}
+.compute .tag{font:500 11px var(--mono);letter-spacing:.16em;color:var(--soft);text-align:center;margin:6px 0 10px;text-transform:uppercase}
+.logbox{background:#060609;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 12px/1.6 var(--mono);color:var(--soft);min-height:110px;max-height:200px;overflow:auto;white-space:pre-wrap;margin-top:12px}
+.logbox .ok{color:#7BD88F}
+.cbar{width:100%;margin-top:10px}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-@media (max-width:820px){.how{grid-template-columns:1fr}}
+@media (max-width:860px){.how{grid-template-columns:1fr}}
 .how div{border-top:1px solid var(--line);padding-top:14px}.how b{display:block;margin-bottom:4px}.how p{margin:0;color:var(--soft);font-size:15px}
-footer{max-width:1100px;margin:0 auto;padding:20px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
+footer{max-width:1180px;margin:0 auto;padding:20px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -64,169 +85,88 @@ footer{max-width:1100px;margin:0 auto;padding:20px;color:var(--soft);font-size:1
 </header>
 <main>
   <section class="hero">
-    <h1>Find your drawing<br>inside <b>π</b></h1>
-    <p>Draw something small. We turn it into 1s and 0s and search the digits of π, written in binary, until it turns up.</p>
+    <div class="brand"><b>π</b> EXPLORER</div>
+    <h1>Everything is somewhere in <span style="color:var(--on)">π</span></h1>
+    <p>Find your birthday, a word or a drawing hidden in π's never-ending digits.</p>
   </section>
+
+  <section class="stats" aria-label="How much of π our server has worked out">
+    <div><b id="sDec">…</b><span>digits worked out</span></div>
+    <div><b id="sBin">…</b><span>binary digits (for shapes)</span></div>
+    <div><b id="sLet">…</b><span>letters (for words)</span></div>
+  </section>
+  <div class="next" id="sNext"></div>
+
+  <div class="src"><span>Search in</span>
+    <span class="seg"><button id="srcServer">Our server's digits</button><button id="srcLocal">Work it out here</button></span>
+  </div>
+
   <section class="stage">
     <div class="card">
-      <div class="label" id="lbl">DRAW A SHAPE · 5×5</div>
-      <div class="sizes" id="sizes"></div>
-      <div class="grid" id="grid" aria-label="Drawing grid"></div>
-      <div class="btns"><button class="btn go" id="go">SEARCH</button><button class="btn clear" id="clear">CLEAR</button></div>
-      <div class="presets" id="presets"></div>
-      <div class="hint" id="hint">Tap squares to colour them in. Drag to draw.</div>
+      <div class="tabs" role="tablist">
+        <button data-m="num" class="on">Numbers</button><button data-m="let">Letters</button><button data-m="shape">Shape</button><button data-m="look">Look</button>
+      </div>
+
+      <div data-p="num">
+        <div class="label">TYPE A NUMBER</div>
+        <input class="field" id="qNum" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="1234" aria-label="Number to find">
+        <div class="sub">or your birthday <input type="date" id="bday" aria-label="Birthday"></div>
+        <div class="chips" id="numEx"></div>
+        <div class="btns"><button class="btn go" data-go="num">SEARCH</button><button class="btn line" data-clear="qNum">CLEAR</button></div>
+        <div class="hint">6-digit numbers are almost always in the first few million digits; 8-digit ones need about a hundred million.</div>
+      </div>
+
+      <div data-p="let" hidden>
+        <div class="label">TYPE A WORD</div>
+        <input class="field" id="qLet" autocomplete="off" maxlength="8" placeholder="MATH" aria-label="Word to find">
+        <div class="chips" id="letEx"></div>
+        <div class="btns"><button class="btn go" data-go="let">SEARCH</button><button class="btn line" data-clear="qLet">CLEAR</button></div>
+        <div class="hint">π written with 26 symbols instead of 10, one for each letter: A is 0, B is 1 … Z is 25. Most 4-letter words are in the first million letters.</div>
+      </div>
+
+      <div data-p="shape" hidden>
+        <div class="label" id="shapeLbl">DRAW A SHAPE · 6×6</div>
+        <div class="grid" id="grid" aria-label="Drawing grid"></div>
+        <div class="chips" id="sizes"></div>
+        <label class="check"><input type="checkbox" id="exact"> empty squares must be black too (much rarer)</label>
+        <div class="btns"><button class="btn go" data-go="shape">SEARCH</button><button class="btn line" id="clearGrid">CLEAR</button></div>
+        <div class="hint">π's binary digits drawn as black and white pixels, 960 to a row. We look for a spot where your squares are all white.</div>
+      </div>
+
+      <div data-p="look" hidden class="look">
+        <div class="label">LOOK AT π</div>
+        <div class="row"><span class="seg" id="fmt"><button data-f="num" class="on">Numbers</button><button data-f="let">Letters</button><button data-f="col">Colours</button><button data-f="bw">Pixels</button></span></div>
+        <div class="row"><label>From digit <input type="number" id="lookAt" min="1" value="1"></label></div>
+        <div class="row"><label>Zoom <input type="range" id="zoom" min="2" max="48" value="22"></label></div>
+        <div class="hint">Drag or scroll the picture to travel through π.</div>
+      </div>
+
+      <div class="compute" id="computeCard" hidden>
+        <h2><b>π</b> EXPLORER</h2>
+        <div class="tag">Chudnovsky · binary splitting · nothing pre-stored</div>
+        <div class="sub">Work out <select id="nDigits"><option value="100000">100,000</option><option value="1000000">1,000,000</option><option value="2000000" selected>2,000,000</option><option value="5000000">5,000,000</option></select> digits</div>
+        <div class="logbox" id="log">Press COMPUTE to work out π right here, from nothing.</div>
+        <div class="bar cbar" id="cbar"><i></i></div>
+        <div class="btns"><button class="btn go" id="compute">COMPUTE ▸</button></div>
+      </div>
     </div>
+
     <div class="card view" id="view">
       <canvas id="cv"></canvas>
-      <div class="over" id="over">
-        <div class="big">π = 11.00100100001111…</div>
-        <div class="sub" id="status">Checking how many digits of π are ready…</div>
-        <div class="bar" id="bar" hidden><i></i></div>
-      </div>
-      <div class="result" id="result">
-        <div class="big">Found at binary digit <span class="n" id="pos"></span></div>
-        <div class="digits" id="digits"></div>
-        <div class="row"><button class="btn clear" id="share">COPY LINK</button><button class="btn clear" id="again">REPLAY</button></div>
-      </div>
+      <div class="over" id="over"><div class="pi">π</div><div class="st" id="status">Getting ready…</div><div class="bar" id="bar" hidden><i></i></div></div>
+      <div class="deep" id="deep"><span id="deepT"></span></div>
+      <div class="con" id="con" hidden><span class="box" id="conT"></span></div>
+      <div class="tools" id="tools" hidden><button id="replay">REPLAY</button><button id="share">COPY LINK</button></div>
     </div>
   </section>
+
   <section class="how" id="how">
-    <div><b>1. Your drawing becomes a number</b><p>Each coloured square is a 1 and each empty one a 0, read row by row like a book. A 5×5 drawing is 25 binary digits.</p></div>
-    <div><b>2. We search π in binary</b><p>π in binary starts 11.0010010000111111… Our server worked out over a billion of these digits; your browser reads through them looking for your 25.</p></div>
-    <div><b>3. Wrap the digits, see the picture</b><p>Cut π's digits into rows as wide as your drawing and stack them: at the spot we found, your picture appears in the middle of π. Mathematicians think π contains every pattern somewhere, but nobody has proved it yet.</p></div>
+    <div><b>One number, written three ways</b><p>π = 3.14159… in ordinary digits. The same number in binary is 11.00100100001…, and with 26 symbols, one for each letter, it's D.RSQLOLYRT… Search any of them.</p></div>
+    <div><b>Where the digits come from</b><p>Our server works out more of π every night: hundreds of millions of digits, then billions. Or press COMPUTE and your own device works it out from nothing with the Chudnovsky formula, the one the world records use.</p></div>
+    <div><b>Is everything really in there?</b><p>π's digits never end and never repeat. Mathematicians believe every pattern appears somewhere, which would make π a "normal" number, but nobody has proved it yet. So far, everything people have looked for has turned up.</p></div>
   </section>
 </main>
-<footer>π Finder · Chausima Systems, part of HWL Systems. Bigger drawings need far more digits: a 6×5 drawing is usually somewhere in the first billion, but not always.</footer>
-<script>
-"use strict";
-const SRC = new URLSearchParams(location.search).get("src") || "https://auth.chausima.com/pi/";
-const SIZES = [[4, 4], [5, 4], [5, 5], [6, 5]];
-const PRESETS = {
-  Heart: { w: 5, h: 5, rows: ["01010", "11111", "11111", "01110", "00100"] },
-  Smile: { w: 5, h: 5, rows: ["01010", "01010", "00000", "10001", "01110"] },
-  Arrow: { w: 5, h: 5, rows: ["00100", "01110", "10101", "00100", "00100"] },
-  House: { w: 5, h: 5, rows: ["00100", "01110", "11111", "01010", "01110"] },
-  Invader: { w: 6, h: 5, rows: ["010010", "111111", "101101", "111111", "100001"] },
-};
-const $ = (id) => document.getElementById(id);
-let W = 5, H = 5, cells = [], status = null, busy = false, last = null;
-
-/* ---------- drawing grid ---------- */
-function build(w, h, bits) {
-  W = w; H = h; cells = bits ? bits.slice() : new Array(w * h).fill(0);
-  $("lbl").textContent = `DRAW A SHAPE · ${w}×${h}`;
-  const g = $("grid"); g.innerHTML = ""; g.style.gridTemplateColumns = `repeat(${w}, 1fr)`;
-  g.style.maxWidth = (w * 54) + "px";
-  cells.forEach((v, i) => { const c = document.createElement("i"); c.dataset.i = i; if (v) c.className = "on"; g.appendChild(c); });
-  $("sizes").innerHTML = "";
-  SIZES.forEach(([a, b]) => { const s = document.createElement("button"); s.textContent = `${a}×${b}`; if (a === w && b === h) s.className = "on";
-    s.onclick = () => build(a, b); $("sizes").appendChild(s); });
-}
-let paint = null;
-$("grid").addEventListener("pointerdown", (e) => { const c = e.target.closest("i"); if (!c) return; e.preventDefault();
-  paint = cells[c.dataset.i] ? 0 : 1; set(c); $("grid").setPointerCapture(e.pointerId); });
-$("grid").addEventListener("pointermove", (e) => { if (paint === null) return; const c = document.elementFromPoint(e.clientX, e.clientY); if (c && c.parentNode === $("grid")) set(c); });
-addEventListener("pointerup", () => { paint = null; });
-function set(c) { cells[c.dataset.i] = paint; c.classList.toggle("on", !!paint); }
-$("clear").onclick = () => build(W, H);
-Object.entries(PRESETS).forEach(([n, p]) => { const b = document.createElement("button"); b.textContent = n;
-  b.onclick = () => build(p.w, p.h, p.rows.join("").split("").map(Number)); $("presets").appendChild(b); });
-
-/* ---------- π's digits: streamed in 8 MB pieces from our server ---------- */
-const pieces = [];
-async function piece(n, onBytes) {
-  if (pieces[n]) return pieces[n];
-  const r = await fetch(`${SRC}bin-${String(n).padStart(3, "0")}.bin`);
-  if (!r.ok) throw new Error("Couldn't load π's digits (" + r.status + ").");
-  const total = +r.headers.get("content-length") || status.chunk_bytes, rd = r.body.getReader(), buf = new Uint8Array(total); let got = 0;
-  for (;;) { const { done, value } = await rd.read(); if (done) break; buf.set(value, got); got += value.length; onBytes && onBytes(got, total); }
-  return (pieces[n] = buf.subarray(0, got));
-}
-function bitAt(g) { const per = status.chunk_bytes * 8, p = pieces[Math.floor(g / per)]; if (!p) return -1; const k = g % per; return (p[k >> 3] >> (7 - (k & 7))) & 1; }
-
-async function search() {
-  if (busy || !status || !status.done) return;
-  if (!cells.some(Boolean)) { $("hint").textContent = "Colour in a few squares first."; return; }
-  busy = true; $("go").disabled = true; $("result").classList.remove("show"); $("over").style.display = "";
-  const L = W * H, mask = L >= 32 ? 0xFFFFFFFF : (2 ** L) - 1;
-  let want = 0; for (const b of cells) want = want * 2 + b;
-  const per = status.chunk_bytes * 8; let win = 0, g = 0, found = -1;
-  $("bar").hidden = false;
-  for (let n = 0; n < status.chunks && found < 0; n++) {
-    $("status").textContent = `Reading digits ${(n * per).toLocaleString()} to ${((n + 1) * per).toLocaleString()} of π…`;
-    const p = await piece(n, (got, tot) => { $("bar").firstChild.style.width = ((n + got / tot) / status.chunks * 100).toFixed(1) + "%"; });
-    for (let i = 0; i < p.length && found < 0; i++) {
-      const byte = p[i];
-      for (let s = 7; s >= 0; s--) {
-        win = ((win * 2) + ((byte >> s) & 1)) % (mask + 1); g++;
-        if (g >= L && win === want) { found = g - L; break; }
-      }
-    }
-    await new Promise((r) => setTimeout(r, 0));
-  }
-  busy = false; $("go").disabled = false; $("bar").hidden = true;
-  if (found < 0) {
-    $("status").textContent = `Not in the first ${status.bits.toLocaleString()} binary digits. Bigger drawings are rarer: try a smaller one, or change a square.`;
-    return;
-  }
-  // make sure the digits around it are loaded (it may sit near the edge of a piece)
-  for (const g2 of [found - 240 * W, found + (H + 240) * W]) { const n = Math.floor(Math.max(0, g2) / per); if (n < status.chunks) await piece(n); }
-  last = { pos: found, w: W, h: H }; reveal(last);
-  history.replaceState(null, "", "#d=" + W + "x" + H + "-" + cells.join(""));
-}
-$("go").onclick = search;
-
-/* ---------- the reveal: start far out in π's digits, zoom in to your drawing ---------- */
-const cv = $("cv"), cx = cv.getContext("2d");
-function reveal({ pos, w, h }) {
-  $("over").style.display = "none";
-  const dpr = devicePixelRatio || 1, Wd = cv.clientWidth, Hd = cv.clientHeight; cv.width = Wd * dpr; cv.height = Hd * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const ROWS = 240, cols = w, row0 = Math.floor(pos / w) - ROWS, off = pos % w;   // rows of π cut to width w, lined up so the drawing starts a row
-  const start = pos - ROWS * w, t0 = performance.now(), D = 2600;
-  const ease = (t) => 1 - Math.pow(1 - t, 4);
-  function frame(now) {
-    const t = Math.min(1, (now - t0) / D), e = ease(t);
-    const showRows = (ROWS * 2 + h) * (1 - e) + (h + 16) * e;          // from hundreds of rows down to the drawing
-    const cell = Math.min(Hd / showRows, (Wd * (0.25 + 0.45 * e)) / cols);
-    const gap = cell > 10 ? Math.max(1, cell * .12) : 0;
-    const x0 = (Wd - cols * cell) / 2, centreRow = ROWS + h / 2, y0 = Hd * (0.5 - 0.12 * e) - centreRow * cell;
-    cx.fillStyle = "#09090B"; cx.fillRect(0, 0, Wd, Hd);
-    const first = Math.max(0, Math.floor(-y0 / cell)), lastR = Math.min(ROWS * 2 + h, Math.ceil((Hd - y0) / cell));
-    for (let r = first; r < lastR; r++) for (let c = 0; c < cols; c++) {
-      const g = start + r * w + c, b = bitAt(g); if (b < 0) continue;
-      const inside = r >= ROWS && r < ROWS + h;
-      cx.fillStyle = inside ? (b ? "#F5A524" : "rgba(245,165,36,.14)") : (b ? `rgba(201,201,207,${.25 + .55 * e})` : "#1C1C21");
-      const rr = cell > 14 ? cell * .18 : 0, x = x0 + c * cell + gap / 2, y = y0 + r * cell + gap / 2, s = cell - gap;
-      if (rr) { cx.beginPath(); cx.roundRect(x, y, s, s, rr); cx.fill(); } else cx.fillRect(x, y, s, s);
-    }
-    // the digit count, ticking up as we zoom
-    cx.fillStyle = "rgba(245,245,247,.9)"; cx.font = "700 15px 'JetBrains Mono', monospace"; cx.textAlign = "left";
-    cx.fillText(`digit ${Math.round((pos + 1) * e).toLocaleString()}`, 16, 28);
-    if (t < 1) requestAnimationFrame(frame); else done();
-  }
-  function done() {
-    $("pos").textContent = (pos + 1).toLocaleString();
-    let s = ""; for (let g = Math.max(0, pos - 24); g < pos; g++) s += bitAt(g);
-    let m = ""; for (let g = pos; g < pos + w * h; g++) m += bitAt(g);
-    let a = ""; for (let g = pos + w * h; g < pos + w * h + 24; g++) a += bitAt(g);
-    $("digits").innerHTML = `…${s}<b>${m}</b>${a}…`;
-    $("result").classList.add("show");
-  }
-  requestAnimationFrame(frame);
-}
-$("again").onclick = () => last && reveal(last);
-$("share").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(location.href).then(() => { $("share").textContent = "COPIED"; setTimeout(() => $("share").textContent = "COPY LINK", 1500); }); };
-
-/* ---------- start ---------- */
-(function init() {
-  const m = location.hash.match(/^#d=(\d)x(\d)-([01]+)$/);
-  if (m && +m[1] * +m[2] === m[3].length) build(+m[1], +m[2], m[3].split("").map(Number)); else build(5, 5, PRESETS.Heart.rows.join("").split("").map(Number));
-  fetch(SRC + "status.json", { cache: "no-store" }).then((r) => r.json()).then((s) => {
-    status = s;
-    if (s.done) { $("status").textContent = `${s.bits.toLocaleString()} binary digits of π ready. Draw something and press Search.`; if (m) search(); }
-    else { $("status").textContent = "π is being worked out on our server in its night-time maintenance. Come back tomorrow!"; $("go").disabled = true; }
-  }).catch(() => { $("status").textContent = "Can't reach the π server right now. Try again later."; $("go").disabled = true; });
-})();
-</script>
+<footer>π Explorer · Chausima Systems, part of HWL Systems · free and open source (GNU GPL v3). Longer searches need more digits: 8 digits, 6 letters or a big exact drawing can take hundreds of millions.</footer>
+<script src="explorer.js?v=1"></script>
 </body>
 </html>
