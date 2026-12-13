@@ -59,6 +59,13 @@ ol{text-align:left}
   <p class="small" id="hint">If the download doesn't start by itself, tap the button.</p>
   <p class="small" id="sum"></p>
 </div>
+<h2>Check it's genuine</h2>
+<p>Every Spire OS download is signed. To check yours, download the <a href="https://auth.chausima.com/sk-os/spire-os-latest-amd64.iso.sha256">checksum</a>, its <a href="https://auth.chausima.com/sk-os/spire-os-latest-amd64.iso.sha256.asc">signature</a> and our <a href="https://auth.chausima.com/sk-os/spire-os-signing-key.asc">public key</a>, then:</p>
+<ul>
+  <li><b>Linux or Mac</b> (with GnuPG): <code>gpg --import spire-os-signing-key.asc</code> then <code>gpg --verify spire-os-latest-amd64.iso.sha256.asc</code>. It should say "Good signature". Then <code>sha256sum -c spire-os-latest-amd64.iso.sha256</code> (Mac: <code>shasum -a 256</code>).</li>
+  <li><b>Windows</b>: install <a href="https://www.gpg4win.org" rel="noopener">Gpg4win</a> and use Kleopatra, or in PowerShell run <code>Get-FileHash .\\spire-os-latest-amd64.iso</code> and compare it with the checksum above.</li>
+</ul>
+<p class="small">Spire OS is free to share. The licence key only unlocks the Spire extras (apps and tools): <a href="https://auth.chausima.com/spire/">get your key</a>.</p>
 <h2>While it downloads</h2>
 <ol>
   <li><b>Get a USB stick</b> of 8 GB or more (it will be erased).</li>
