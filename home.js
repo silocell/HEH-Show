@@ -28,6 +28,7 @@
     ["Send", "https://send.chausima.com/", "#16916B", '<path d="M4 12l15.5-7.5L16 20l-4-6z"/><path d="M12 14l7.5-9.5"/>'],
     ["Board", "https://board.chausima.com/", "#A8502F", '<rect x="3.5" y="4.5" width="17" height="12" rx="1.5"/><path d="M7 13l3-3 2.5 2L16 8.5M9 20l3-3.5 3 3.5"/>'],
     ["SK Code", "https://games.civilinitiatives.org/editor/", "#3F7FA6", '<path d="M8.5 9C7 6 7 3 8.3 2.5S10.8 4 11 8.5M15.5 9C17 6 17 3 15.7 2.5S13.2 4 13 8.5"/><ellipse cx="12" cy="15" rx="6.5" ry="6.5"/><path d="M9.5 15.5l-1.5 1.5 1.5 1.5M14.5 15.5l1.5 1.5-1.5 1.5"/>'],
+    ["π Explorer", "/finder/", "#F5A524", '<circle cx="12" cy="12" r="8.5"/><path d="M7.5 9h9M10 9v7M14 9v5.5c0 1 .6 1.5 1.5 1.5"/>'],
     ["CTube", "/ctube/", "#9B3B6E", '<rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>'],
     ["HWL Browser", "https://net.chausima.com/", "#B86A2E", '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5S14.5 17.9 12 20.5C9.5 17.9 8.4 15.1 8.4 12S9.5 6.1 12 3.5z"/>'],
     ["Launchpad", "https://civilinitiatives.org/", "#111113", '<path d="M12 3c3 2.5 4 6 3.6 9.5H8.4C8 9 9 5.5 12 3z"/><path d="M8.6 12.5L6 16l3-.8M15.4 12.5L18 16l-3-.8"/>'],
