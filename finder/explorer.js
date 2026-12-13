@@ -183,13 +183,19 @@ async function go(kind) {
   busy = true; $$("[data-go]").forEach((b) => { b.disabled = true; }); idle(`Searching ${fmt(s.total)} ${NAMES[dk]} of π…`); progress(0);
   try {
     if (kind === "shape") {
-      const r = await searchShape(s);
-      if (r.found < 0 && workOutMore(kind)) return;
-      if (r.found < 0) { idle(`Not found in the first ${fmt(r.scanned)} binary digits. Try fewer squares${$("exact").checked ? ", or untick “empty squares must be black”" : ""}.`); return; }
+      const exact = $("exact").checked, need = Math.pow(2, exact ? W * H : cells.filter(Boolean).length);
+      // too rare to expect an exact match in the digits we have: go straight to the closest match in the first part
+      const hopeless = need > s.total * 4;
+      if (hopeless) $("status").textContent = `An exact ${W}×${H} match needs about ${fmt(Math.round(need))} binary digits. Finding the closest match instead…`;
+      let r = await searchShape(s, exact, hopeless ? 2 : 0);
+      if (r.mm > 0 && !hopeless && useLocal && workOutMore(kind)) return;
+      if (r.mm > 0 && !hopeless) r = await searchShape(s, exact, 2);          // not exact anywhere: closest in the first part
+      if (r.pos < 0) { idle("Couldn't search that. Try again."); return; }
+      r.found = r.pos;
       const top = Math.floor(r.found / IMGW);
       await ensure("bin", (top - 320) * IMGW, (top + H + 320) * IMGW);
-      last = { kind, pos: r.found, w: W, h: H, cells: cells.slice(), exact: $("exact").checked };
-      history.replaceState(null, "", `#s=${W}x${H}-${cells.join("")}${last.exact ? "e" : ""}`);
+      last = { kind, pos: r.found, w: W, h: H, cells: cells.slice(), exact, mm: r.mm, scanned: r.scanned };
+      history.replaceState(null, "", `#s=${W}x${H}-${cells.join("")}${last.exact ? "" : "a"}`);
     } else {
       let r = null;
       if (!s.local) {                                 // ask the server to search its own digits: fast, and nothing big to download
@@ -228,29 +234,36 @@ async function searchText(s, kind, q) {
   return { found, count, scanned };
 }
 
-async function searchShape(s) {
-  const exact = $("exact").checked, off = [], want = [];
-  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { const v = cells[r * W + c]; if (v || exact) { off.push(r * IMGW + c); want.push(v); } }
-  // check the white squares first: most spots fail on the first one
-  const order = off.map((o, i) => i).sort((a, b) => want[b] - want[a]), O = Int32Array.from(order.map((i) => off[i])), V = Uint8Array.from(order.map((i) => want[i]));
-  const span = (H - 1) * IMGW + W;
-  for (let n = 0; n < s.chunks; n++) {
-    $("status").textContent = `Reading binary digits ${fmt(n * s.per)} to ${fmt(Math.min(s.total, (n + 1) * s.per))} of π…`;
-    const cur = await s.get(n, (p) => progress((n + p * 0.5) / s.chunks));
-    const nxt = n + 1 < s.chunks ? await s.get(n + 1) : null;
-    const base = n * s.per, curBits = cur.length * 8;
-    const bit = (k) => k < curBits ? (cur[k >> 3] >> (7 - (k & 7))) & 1 : nxt ? (nxt[(k - curBits) >> 3] >> (7 - ((k - curBits) & 7))) & 1 : 0;
-    const lim = Math.min(s.per, s.total - base - span);
-    let col = base % IMGW;
-    for (let p = 0; p < lim; p++, col = col + 1 === IMGW ? 0 : col + 1) {
-      if (col > IMGW - W) continue;
-      let ok = true;
-      for (let j = 0; j < O.length; j++) if (bit(p + O[j]) !== V[j]) { ok = false; break; }
-      if (ok) return { found: base + p, scanned: base + p };
-      if ((p & 0xFFFFF) === 0) { progress((n + 0.5 + 0.5 * p / lim) / s.chunks); await new Promise((r) => setTimeout(r, 0)); }
-    }
+// Each spot is checked row by row: the 6 pixels of a row sit side by side in π's digits, so a row is a small number
+// that slides along one digit at a time. Counting the squares that differ gives exact matches AND the closest one.
+const POP = Uint8Array.from({ length: 256 }, (_, v) => { let c = 0; while (v) { c += v & 1; v >>= 1; } return c; });
+async function searchShape(s, exact, maxChunks) {
+  const mask = (1 << W) - 1, T = new Int32Array(H), M = new Int32Array(H);   // target bits; which squares count
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+    const v = cells[r * W + c]; T[r] = (T[r] << 1) | v; M[r] = (M[r] << 1) | (exact || v ? 1 : 0);
   }
-  return { found: -1, scanned: s.total };
+  const span = (H - 1) * IMGW + W, extra = Math.ceil(span / 8) + 2, best = { mm: Infinity, pos: -1, scanned: 0 };
+  const chunks = Math.min(s.chunks, maxChunks || s.chunks), w = new Int32Array(H);
+  for (let n = 0; n < chunks; n++) {
+    $("status").textContent = `Looking through binary digits ${fmt(n * s.per)} to ${fmt(Math.min(s.total, (n + 1) * s.per))} of π…`;
+    const cur = await s.get(n, (p) => progress((n + p * 0.3) / chunks));
+    const nxt = n + 1 < s.chunks ? await s.get(n + 1) : null;
+    const buf = new Uint8Array(cur.length + (nxt ? Math.min(extra, nxt.length) : 0)); buf.set(cur); if (nxt) buf.set(nxt.subarray(0, buf.length - cur.length), cur.length);
+    const base = n * s.per, lim = Math.min(s.per, s.total - base - span);
+    for (let r = 0; r < H; r++) { let v = 0; for (let c = 0; c < W; c++) { const g = r * IMGW + c; v = (v << 1) | ((buf[g >> 3] >> (7 - (g & 7))) & 1); } w[r] = v; }
+    let col = base % IMGW;
+    for (let p = 0; p < lim; p++) {
+      if (col <= IMGW - W) {
+        let mm = 0; for (let r = 0; r < H; r++) mm += POP[(w[r] ^ T[r]) & M[r]];
+        if (mm < best.mm) { best.mm = mm; best.pos = base + p; if (mm === 0) { best.scanned = base + p; return best; } }
+      }
+      for (let r = 0; r < H; r++) { const g = p + r * IMGW + W; w[r] = ((w[r] << 1) | ((buf[g >> 3] >> (7 - (g & 7))) & 1)) & mask; }
+      col = col + 1 === IMGW ? 0 : col + 1;
+      if ((p & 0x3FFFFF) === 0) { progress((n + 0.3 + 0.7 * p / lim) / chunks); await new Promise((r) => setTimeout(r, 0)); }
+    }
+    best.scanned = Math.min(s.total, (n + 1) * s.per);
+  }
+  return best;
 }
 
 /* ---------------- the reveals ---------------- */
@@ -299,7 +312,7 @@ function revealText({ kind, dk, q, pos, count, scanned }) {
   anim = requestAnimationFrame(frame);
 }
 
-function revealShape({ pos, w, h, cells: cl, exact }) {
+function revealShape({ pos, w, h, cells: cl, exact, mm = 0, scanned = 0 }) {
   const top = Math.floor(pos / IMGW), left = pos % IMGW, R = 300, r0 = Math.max(0, top - R), rows = top + h + R - r0;
   const img = document.createElement("canvas"); img.width = IMGW; img.height = rows;
   const ix = img.getContext("2d"), id = ix.createImageData(IMGW, rows), px = id.data;
@@ -307,7 +320,10 @@ function revealShape({ pos, w, h, cells: cl, exact }) {
     const b = bitAt((r0 + r) * IMGW + c), o = (r * IMGW + c) * 4;
     const inside = r0 + r >= top && r0 + r < top + h && c >= left && c < left + w, drawn = inside && cl[(r0 + r - top) * w + (c - left)];
     const v = b === 1 ? 232 : b === 0 ? 14 : 40;
-    if (drawn) { px[o] = 245; px[o + 1] = 165; px[o + 2] = 36; } else { px[o] = px[o + 1] = px[o + 2] = v; }
+    if (drawn && b === 1) { px[o] = 245; px[o + 1] = 165; px[o + 2] = 36; }                  // your square, white in π: orange
+    else if (drawn) { px[o] = 120; px[o + 1] = 32; px[o + 2] = 24; }                            // your square, but black in π: wrong
+    else if (inside && exact && b === 1) { px[o] = 232; px[o + 1] = 120; px[o + 2] = 110; }      // should be black, is white: wrong
+    else { px[o] = px[o + 1] = px[o + 2] = v; }
     px[o + 3] = 255;
   }
   ix.putImageData(id, 0, 0);
@@ -327,9 +343,14 @@ function revealShape({ pos, w, h, cells: cl, exact }) {
         for (let i = -8; i <= w + 8; i++) { cx.moveTo(bx + i * sc, by - 8 * sc); cx.lineTo(bx + i * sc, by + (h + 8) * sc); }
         for (let j = -8; j <= h + 8; j++) { cx.moveTo(bx - 8 * sc, by + j * sc); cx.lineTo(bx + (w + 8) * sc, by + j * sc); } cx.stroke(); }
     }
-    if (t > 0.6) { $("deepT").textContent = `${fmt(pos + 1)} binary digits deep`; $("deep").classList.add("show"); }
+    if (t > 0.6) { $("deepT").textContent = mm === 0 ? `${fmt(pos + 1)} binary digits deep` : `closest: ${(exact ? w * h : cl.filter(Boolean).length) - mm} of ${exact ? w * h : cl.filter(Boolean).length} squares`; $("deep").classList.add("show"); }
     if (t < 1) anim = requestAnimationFrame(frame);
-    else { $("conT").innerHTML = `<b>SHAPE FOUND · DIGIT ${fmt(pos + 1)}</b><br>row ${fmt(top + 1)}, column ${left + 1} of π drawn ${IMGW} pixels wide${exact ? " · every square matches" : " · your squares are all white here"}`; $("con").hidden = false; }
+    else {
+      const total = exact ? w * h : cl.filter(Boolean).length;
+      $("conT").innerHTML = (mm === 0 ? `<b>${exact ? "EXACT MATCH" : "SHAPE FOUND"} · DIGIT ${fmt(pos + 1)}</b><br>` : `<b>CLOSEST MATCH · ${total - mm} OF ${total} SQUARES · DIGIT ${fmt(pos + 1)}</b><br>no exact match in the first ${fmt(scanned)} binary digits yet · wrong squares in red<br>`)
+        + `row ${fmt(top + 1)}, column ${left + 1} of π drawn ${IMGW} pixels wide${mm === 0 ? (exact ? " · every square matches" : " · your squares are all white here") : ""}`;
+      $("con").hidden = false;
+    }
   }
   anim = requestAnimationFrame(frame);
 }
@@ -462,5 +483,5 @@ $("trGo").onclick = async () => {
   let m;
   if ((m = h.match(/^#n=(\d{1,12})$/))) { $("qNum").value = m[1]; setMode("num"); if (serverReady) go("num"); }
   else if ((m = h.match(/^#w=([A-Z]{1,8})$/))) { $("qLet").value = m[1]; setMode("let"); if (meta.let && meta.let.done) { setSource(false); go("let"); } }
-  else if ((m = h.match(/^#s=(\d)x(\d)-([01]+)(e?)$/)) && +m[1] * +m[2] === m[3].length) { build(+m[1], +m[2], m[3]); $("exact").checked = !!m[4]; setMode("shape"); if (meta.bin && meta.bin.done) { setSource(false); go("shape"); } }
+  else if ((m = h.match(/^#s=(\d)x(\d)-([01]+)(a?)$/)) && +m[1] * +m[2] === m[3].length) { build(+m[1], +m[2], m[3]); $("exact").checked = m[4] !== "a"; setMode("shape"); if (meta.bin && meta.bin.done) { setSource(false); go("shape"); } }
 })();

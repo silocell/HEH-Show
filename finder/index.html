@@ -131,9 +131,9 @@ footer{max-width:1180px;margin:0 auto;padding:20px;color:var(--soft);font-size:1
         <div class="label" id="shapeLbl">DRAW A SHAPE · 6×6</div>
         <div class="grid" id="grid" aria-label="Drawing grid"></div>
         <div class="chips" id="sizes"></div>
-        <label class="check"><input type="checkbox" id="exact"> empty squares must be black too (much rarer)</label>
+        <label class="check"><input type="checkbox" id="exact" checked> exact: empty squares must be black too</label>
         <div class="btns"><button class="btn go" data-go="shape">SEARCH</button><button class="btn line" id="clearGrid">CLEAR</button></div>
-        <div class="hint">π's binary digits drawn as black and white pixels, 960 to a row. We look for a spot where your squares are all white.</div>
+        <div class="hint">π's binary digits drawn as black and white pixels, 960 to a row. We look for a spot that matches your drawing exactly, or the closest one if there isn't one yet. Untick “exact” to only need your squares white.</div>
       </div>
 
       <div data-p="look" hidden class="look">
@@ -182,6 +182,6 @@ footer{max-width:1180px;margin:0 auto;padding:20px;color:var(--soft);font-size:1
   </section>
 </main>
 <footer>π Explorer · Chausima Systems, part of HWL Systems · free and open source (GNU GPL v3). Longer searches need more digits: 8 digits, 6 letters or a big exact drawing can take hundreds of millions.</footer>
-<script src="explorer.js?v=4"></script>
+<script src="explorer.js?v=5"></script>
 </body>
 </html>
