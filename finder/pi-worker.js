@@ -34,7 +34,7 @@ onmessage = (e) => {
   try {
     const D = e.data.digits, G = 12, terms = Math.ceil((D + G) / 14.181647462725477) + 1; total = terms;
     log("initializing arbitrary-precision engine … ok");
-    log(`loading Chudnovsky series: ${terms.toLocaleString()} terms … ok`);
+    log(`loading Chudnovsky series: ${terms.toLocaleString("en-GB")} terms … ok`);
     log("allocating binary-splitting tree … ok");
     const [, Q, T] = split(0, terms);
     log(`summed the series (${ms()})`);
@@ -55,7 +55,7 @@ onmessage = (e) => {
     const binBig = (frac << BigInt(B)) / one;
     const hex = binBig.toString(16).padStart(B / 4, "0"), bin = new Uint8Array(B / 8);
     for (let i = 0; i < bin.length; i++) bin[i] = parseInt(hex.substr(i * 2, 2), 16);
-    log(`binary: ${B.toLocaleString()} digits (${ms()})`);
+    log(`binary: ${B.toLocaleString("en-GB")} digits (${ms()})`);
     postMessage({ progress: 0.93 });
     const L = Math.floor((D - 2) * 0.7067377841589727);
     const letBig = (frac * 26n ** BigInt(L)) / one;
@@ -64,8 +64,8 @@ onmessage = (e) => {
     for (let i = 0; i < lt.length; i++) out[i] = AZ[map.indexOf(lt[i])];
     const letters = out.join(""); lt = "";
     if (!letters.startsWith("DRSQLOLYRT")) throw new Error("letter check failed");
-    log(`letters: ${L.toLocaleString()} (${ms()})`);
-    log(`engine ready · computed π to ${D.toLocaleString()} digits in ${ms()}`);
+    log(`letters: ${L.toLocaleString("en-GB")} (${ms()})`);
+    log(`engine ready · computed π to ${D.toLocaleString("en-GB")} digits in ${ms()}`);
     postMessage({ done: true, dec, bin, let: letters }, [bin.buffer]);
   } catch (err) { postMessage({ error: String(err && err.message || err) }); }
 };

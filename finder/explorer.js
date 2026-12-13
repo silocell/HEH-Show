@@ -40,7 +40,9 @@ async function piece(kind, n, onP) {
   const data = kind === "bin" ? buf : new TextDecoder("latin1").decode(buf);
   remember(kind, n, data); return data;
 }
+const windows = { dec: null, let: null };           // digits around a match, sent by the server's search
 function charAt(kind, k) {                            // kind dec/let, k from 0 (the first digit after "3.")
+  const w = !useLocal && windows[kind]; if (w && k >= w.start && k < w.start + w.text.length) return w.text[k - w.start];
   const s = stream(kind); if (!s || k < 0 || k >= s.total) return "";
   const d = s.local ? local[kind] : cache[kind].get(Math.floor(k / s.per)); return d ? d[k % s.per] : "";
 }
@@ -86,24 +88,39 @@ function setSource(localMode) {
 $("srcServer").onclick = () => setSource(false); $("srcLocal").onclick = () => setSource(true);
 
 /* ---------------- working π out on this device ---------------- */
+// Safari caps whole numbers at about a million binary digits, which allows about 100,000 digits of π here
+const MAXD = (() => { try { return (1n << 4000000n) > 0n ? 5000000 : 100000; } catch (e) { return 100000; } })();
+for (const o of [...$("nDigits").options]) if (+o.value > MAXD) o.remove();
+if (MAXD < 1000000) { $("nDigits").value = "100000";
+  $("nDigits").insertAdjacentHTML("afterend", '<div class="hint" style="width:100%">This browser can work out about 100,000 digits. Chrome can do millions, and our server has far more.</div>'); }
 let worker = null;
-$("compute").onclick = () => {
+$("compute").onclick = () => compute(+$("nDigits").value);
+function compute(D, then) {
   if (worker) return;
-  const D = +$("nDigits").value, logEl = $("log"), bar = $("cbar").firstChild;
+  const logEl = $("log"), bar = $("cbar").firstChild;
   logEl.innerHTML = ""; bar.style.width = "0";
   const line = (t) => { const d = document.createElement("div"); d.innerHTML = t.replace(/… ok$/, '… <span class="ok">ok</span>'); logEl.appendChild(d); logEl.scrollTop = 1e9; };
   line(`computing π to ${fmt(D)} digits…`); $("compute").disabled = true;
-  worker = new Worker("pi-worker.js?v=1");
+  worker = new Worker("pi-worker.js?v=2");
   worker.onmessage = (e) => {
     const m = e.data;
     if (m.log) line(m.log);
     if (m.progress) bar.style.width = (m.progress * 100).toFixed(1) + "%";
-    if (m.error) { line("stopped: " + m.error); done(); }
-    if (m.done) { local.dec = m.dec; local.bin = m.bin; local.let = m.let; bar.style.width = "100%"; done(); setSource(true); showStats(); }
+    if (m.error) { line("stopped: " + (/too big|memory/i.test(m.error) ? "that's more than this browser can handle. Try a smaller amount, or search our server's digits." : m.error)); done(); }
+    if (m.done) { local.dec = m.dec; local.bin = m.bin; local.let = m.let; bar.style.width = "100%"; done(); setSource(true); showStats(); if (then) then(); }
   };
   function done() { worker.terminate(); worker = null; $("compute").disabled = false; }
   worker.postMessage({ digits: D });
-};
+}
+/* not found in what this device has worked out? work out ten times more (up to 5 million) and look again */
+function workOutMore(kind) {
+  const have = local.dec ? local.dec.length : 0, next = [100000, 1000000, 5000000].filter((n) => n <= MAXD).find((n) => n > have);
+  if (!useLocal || !next) return false;
+  $("nDigits").value = String(next);
+  idle(`Not in the first ${fmt(have)} digits yet. Working out ${fmt(next)} digits of π on this device…`);
+  compute(next, () => go(kind));
+  return true;
+}
 
 /* ---------------- the left-hand modes ---------------- */
 let mode = "num";
@@ -166,15 +183,26 @@ async function go(kind) {
   try {
     if (kind === "shape") {
       const r = await searchShape(s);
+      if (r.found < 0 && workOutMore(kind)) return;
       if (r.found < 0) { idle(`Not found in the first ${fmt(r.scanned)} binary digits. Try fewer squares${$("exact").checked ? ", or untick “empty squares must be black”" : ""}.`); return; }
       const top = Math.floor(r.found / IMGW);
       await ensure("bin", (top - 320) * IMGW, (top + H + 320) * IMGW);
       last = { kind, pos: r.found, w: W, h: H, cells: cells.slice(), exact: $("exact").checked };
       history.replaceState(null, "", `#s=${W}x${H}-${cells.join("")}${last.exact ? "e" : ""}`);
     } else {
-      const r = await searchText(s, dk, q);
+      let r = null;
+      if (!s.local) {                                 // ask the server to search its own digits: fast, and nothing big to download
+        $("status").textContent = `Our server is searching its ${fmt(s.total)} ${NAMES[dk]}…`;
+        try {
+          const a = await fetch(`${SRC}search?kind=${dk}&q=${encodeURIComponent(q)}`, { cache: "no-store" });
+          if (a.ok) { const j = await a.json(); if (j.found !== undefined && !j.error) { r = { found: j.found ? j.pos : -1, count: j.count, scanned: j.scanned }; if (j.found) windows[dk] = { start: j.start, text: j.window }; } }
+        } catch (e) { /* no search service yet: read the digits here instead */ }
+      }
+      if (!r) r = await searchText(s, dk, q);
+      if (r.found < 0 && workOutMore(kind)) return;
       if (r.found < 0) { idle(`${q} isn't in the first ${fmt(r.scanned)} ${NAMES[dk]} of π${useLocal ? ". Work out more, or search our server's digits." : " yet. Our server works out more every night."}`); return; }
-      await ensure(dk, r.found - 12000, r.found + 12000);
+      const w = windows[dk];
+      if (s.local || !w || r.found < w.start || r.found >= w.start + w.text.length) await ensure(dk, r.found - 12000, r.found + 12000);
       last = { kind, dk, q, pos: r.found, count: r.count, scanned: r.scanned };
       history.replaceState(null, "", (kind === "num" ? "#n=" : "#w=") + q);
     }
