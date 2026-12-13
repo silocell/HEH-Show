@@ -128,7 +128,8 @@ function setMode(m) {
   mode = m;
   $$(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.m === m));
   $$("[data-p]").forEach((p) => { p.hidden = p.dataset.p !== m; });
-  if (m === "look") look.draw(); else stopLook();
+  if (m !== "check") hideCheck();
+  if (m === "look") look.draw(); else if (m === "check") showCheck(`<div class="k">CHECK</div><div class="s">Pick a binary digit for BBP, or any digit up to 100 trillion.</div>`); else stopLook();
 }
 $$(".tabs button").forEach((b) => { b.onclick = () => setMode(b.dataset.m); });
 $("qNum").addEventListener("input", () => { $("qNum").value = $("qNum").value.replace(/\D/g, "").slice(0, 12); });
@@ -166,7 +167,7 @@ $("clearGrid").onclick = () => build(W, H);
 
 /* ---------------- searching ---------------- */
 let busy = false, last = null;
-function idle(text) { stopAnim(); $("over").hidden = false; $("status").textContent = text; $("bar").hidden = true; $("con").hidden = true; $("tools").hidden = true; $("deep").classList.remove("show"); clearCanvas(); }
+function idle(text) { hideCheck(); stopAnim(); $("over").hidden = false; $("status").textContent = text; $("bar").hidden = true; $("con").hidden = true; $("tools").hidden = true; $("deep").classList.remove("show"); clearCanvas(); }
 function progress(p) { $("bar").hidden = false; $("bar").firstChild.style.width = (p * 100).toFixed(1) + "%"; }
 
 async function go(kind) {
@@ -260,7 +261,7 @@ function stopAnim() { cancelAnimationFrame(anim); anim = 0; }
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 function reveal(r) {
-  stopAnim(); stopLook(); fit(); $("over").hidden = true; $("tools").hidden = false; $("con").hidden = true; $("deep").classList.remove("show");
+  hideCheck(); stopAnim(); stopLook(); fit(); $("over").hidden = true; $("tools").hidden = false; $("con").hidden = true; $("deep").classList.remove("show");
   if (r.kind === "shape") revealShape(r); else revealText(r);
 }
 $("replay").onclick = () => last && reveal(last);
@@ -373,6 +374,82 @@ cv.addEventListener("pointermove", (e) => { if (dragY === null) return; const z 
   look.at = Math.max(0, dragAt - Math.round((e.clientY - dragY) / ch) * (look.cols || 1)); redrawSoon(); });
 addEventListener("pointerup", () => { dragY = null; });
 addEventListener("resize", () => { if (mode === "look") redrawSoon(); });
+
+/* ---------------- Check: BBP, and Google's 100 trillion digits ---------------- */
+const BBP_US = 16;                                    // microseconds per step on a slow computer (one core)
+function showCheck(html) { stopAnim(); clearCanvas(); $("over").hidden = true; $("con").hidden = true; $("tools").hidden = true; $("deep").classList.remove("show");
+  $("checkOut").hidden = false; $("checkOut").innerHTML = `<div class="res">${html}</div>`; }
+function hideCheck() { $("checkOut").hidden = true; }
+async function serverBytes(prefix, ext, perItems, bytesPerItem, from, count) {   // a few bytes of a server file, by Range
+  const n = Math.floor(from / perItems), off = Math.floor((from % perItems) * bytesPerItem);
+  const r = await fetch(`${SRC}${prefix}-${String(n).padStart(3, "0")}.${ext}`, { headers: { Range: `bytes=${off}-${off + count - 1}` } });
+  if (!(r.status === 206 || r.status === 200)) throw new Error("server " + r.status);
+  const b = new Uint8Array(await r.arrayBuffer()); return r.status === 200 ? b.subarray(off, off + count) : b;
+}
+let bbpWorkers = [];
+$("bbpGo").onclick = () => {
+  if (bbpWorkers.length) return;
+  const N = Math.floor(+$("bbpN").value); if (!(N >= 1)) return;
+  const h = Math.floor((N - 1) / 4), first = h * 4;     // BBP gives hex digits: 4 binary digits each
+  if (8 * h + 6 >= 2147483648) { showCheck(`<div class="v no">That's further than this checker can go (about 1 billion binary digits).</div>`); return; }
+  const cores = Math.min(4, navigator.hardwareConcurrency || 2), est = Math.max(1, Math.round(h * BBP_US * 4 / cores / 1e6));
+  showCheck(`<div class="k">BBP · BINARY DIGIT ${fmt(N)}</div><div class="s">Working it out from nothing${est > 3 ? `, about ${est < 120 ? est + " seconds" : Math.round(est / 60) + " minutes"} on this device` : ""}…</div><div class="bar" style="margin:16px auto 0"><i id="bbpBar"></i></div>`);
+  const t0 = performance.now(), got = {}, prog = { 1: 0, 4: 0, 5: 0, 6: 0 };
+  // two series per worker when there are only two cores
+  const groups = cores >= 4 ? [[1], [4], [5], [6]] : [[1, 4], [5, 6]];
+  for (const g of groups) {
+    const w = new Worker("pi-bbp.js?v=2"); bbpWorkers.push(w);
+    const next = () => { const j = g.shift(); if (j) w.postMessage({ n: h, j }); else w.terminate(); };
+    let cur = null;
+    w.onmessage = (e) => {
+      const m = e.data;
+      if (m.progress !== undefined) { prog[cur] = m.progress; const b = $("bbpBar"); if (b) b.style.width = ((prog[1] + prog[4] + prog[5] + prog[6]) * 25).toFixed(1) + "%"; }
+      if (m.error) { finish(m.error); return; }
+      if (m.done) { got[m.j] = m.s; prog[m.j] = 1; if (Object.keys(got).length === 4) finish(); else { cur = g[0]; next(); } }
+    };
+    cur = g[0]; next();
+  }
+  async function finish(err) {
+    bbpWorkers.forEach((w) => w.terminate()); bbpWorkers = [];
+    if (err) { showCheck(`<div class="v no">${err}</div>`); return; }
+    let x = 4 * got[1] - 2 * got[4] - got[5] - got[6]; x -= Math.floor(x);
+    let hex = ""; for (let i = 0; i < 5; i++) { x *= 16; const d = Math.floor(x); hex += d.toString(16).toUpperCase(); x -= d; }
+    const bits = [...hex].map((c) => parseInt(c, 16).toString(2).padStart(4, "0")).join("");
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    const mark = (b) => b.split("").map((c, i) => i === N - 1 - first ? `<b>${c}</b>` : c).join("");
+    let verdict = "", theirs = "";
+    try {
+      let ours = null;
+      if (useLocal && local.bin && first + 20 <= local.bin.length * 8) ours = local.bin.subarray(Math.floor(first / 8), Math.floor(first / 8) + 4);
+      else if (meta.bin && meta.bin.done && first + 20 <= meta.bin.bits) ours = await serverBytes("bin", "bin", meta.bin.per, 1 / 8, first, 4);
+      if (ours) {
+        const all = [...ours].map((v) => v.toString(2).padStart(8, "0")).join(""), sh = first % 8; theirs = all.substr(sh, 20);
+        verdict = theirs === bits ? `<div class="v ok">✓ Matches ${useLocal ? "the π worked out on this device" : "our server's π"} exactly</div>` : `<div class="v no">✗ Doesn't match: please tell us!</div>`;
+      } else verdict = `<div class="s">Our server hasn't worked out this far yet, so there's nothing to compare with.</div>`;
+    } catch (e) { verdict = `<div class="s">Couldn't reach our server's digits to compare (${e.message}).</div>`; }
+    showCheck(`<div class="k">BBP · BINARY DIGITS ${fmt(first + 1)} TO ${fmt(first + 20)}</div><div class="d">${mark(bits)}</div>
+      ${theirs ? `<div class="k">OUR SERVER'S DIGITS</div><div class="d">${mark(theirs)}</div>` : ""}${verdict}
+      <div class="s">Hex ${hex} · worked out from nothing in ${secs} s · binary digit ${fmt(N)} is <b>${bits[N - 1 - first]}</b></div>`);
+  }
+};
+$("trGo").onclick = async () => {
+  const N = Math.floor(+$("trN").value); if (!(N >= 1 && N <= 1e14)) { showCheck(`<div class="v no">Pick a digit from 1 to 100,000,000,000,000.</div>`); return; }
+  const from = Math.max(1, N - 10), count = Math.min(30, 1e14 - from + 1);
+  showCheck(`<div class="k">DIGIT ${fmt(N)} OF π</div><div class="s">Asking pi.delivery…</div>`);
+  try {
+    const r = await fetch(`https://api.pi.delivery/v1/pi?start=${from}&numberOfDigits=${count}`); if (!r.ok) throw new Error("pi.delivery " + r.status);
+    const g = (await r.json()).content || "";
+    const mark = (t) => t.split("").map((c, i) => from + i === N ? `<b>${c}</b>` : c).join("");
+    let verdict = `<div class="s">That's beyond our own digits, so this one is Google's word for it.</div>`, oursTxt = "";
+    if (meta.dec && meta.dec.done && from + count - 1 <= meta.dec.digits) {
+      const b = await serverBytes("dec", "txt", meta.dec.per, 1, from - 1, count); oursTxt = new TextDecoder().decode(b);
+      verdict = oursTxt === g ? `<div class="v ok">✓ Our server worked out exactly the same digits</div>` : `<div class="v no">✗ Our server's digits differ here: please tell us!</div>`;
+    }
+    showCheck(`<div class="k">DIGITS ${fmt(from)} TO ${fmt(from + count - 1)} · GOOGLE'S RECORD (pi.delivery)</div><div class="d">${mark(g)}</div>
+      ${oursTxt ? `<div class="k">OUR SERVER</div><div class="d">${mark(oursTxt)}</div>` : ""}${verdict}
+      <div class="s">Digit ${fmt(N)} of π is <b>${g[N - from]}</b></div>`);
+  } catch (e) { showCheck(`<div class="v no">Couldn't reach pi.delivery right now (${e.message}).</div>`); }
+};
 
 /* ---------------- start ---------------- */
 (async function start() {

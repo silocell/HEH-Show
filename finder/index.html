@@ -32,7 +32,7 @@ main{max-width:1180px;margin:0 auto;padding:4px 20px 60px}
 .stage{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:20px;align-items:start}
 @media (max-width:860px){.stage{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--off);border-radius:10px;padding:3px;margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--off);border-radius:10px;padding:3px;margin-bottom:16px}
 .tabs button{border:0;background:none;border-radius:8px;padding:8px 4px;font-weight:600;color:var(--soft);font-size:14px}.tabs button.on{background:var(--card);color:var(--ink)}
 .label{font:700 12px var(--mono);letter-spacing:.22em;color:var(--soft);text-align:center;margin-bottom:14px}
 .field{width:100%;background:var(--off);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;font:700 clamp(24px,4.6vw,34px) var(--mono);letter-spacing:.12em;color:var(--on);outline:none;text-transform:uppercase}
@@ -72,6 +72,9 @@ canvas{display:block;width:100%;height:560px;touch-action:none}
 .logbox{background:#060609;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 12px/1.6 var(--mono);color:var(--soft);min-height:110px;max-height:200px;overflow:auto;white-space:pre-wrap;margin-top:12px}
 .logbox .ok{color:#7BD88F}
 .cbar{width:100%;margin-top:10px}
+.res{max-width:640px;text-align:center}.res .k{font:700 12px var(--mono);letter-spacing:.2em;color:var(--soft);margin-top:18px}
+.res .d{font:700 clamp(18px,3.2vw,30px)/1.4 var(--mono);letter-spacing:.06em;word-break:break-all;margin-top:6px}.res .d b{color:var(--on)}
+.res .v{margin-top:20px;font-weight:700;font-size:18px}.res .v.ok{color:#7BD88F}.res .v.no{color:#FF8A7A}.res .s{color:var(--soft);font-size:14px;margin-top:8px}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
 @media (max-width:860px){.how{grid-template-columns:1fr}}
 .how div{border-top:1px solid var(--line);padding-top:14px}.how b{display:block;margin-bottom:4px}.how p{margin:0;color:var(--soft);font-size:15px}
@@ -104,7 +107,7 @@ footer{max-width:1180px;margin:0 auto;padding:20px;color:var(--soft);font-size:1
   <section class="stage">
     <div class="card">
       <div class="tabs" role="tablist">
-        <button data-m="num" class="on">Numbers</button><button data-m="let">Letters</button><button data-m="shape">Shape</button><button data-m="look">Look</button>
+        <button data-m="num" class="on">Numbers</button><button data-m="let">Letters</button><button data-m="shape">Shape</button><button data-m="look">Look</button><button data-m="check">Check</button>
       </div>
 
       <div data-p="num">
@@ -141,6 +144,17 @@ footer{max-width:1180px;margin:0 auto;padding:20px;color:var(--soft);font-size:1
         <div class="hint">Drag or scroll the picture to travel through π.</div>
       </div>
 
+      <div data-p="check" hidden class="look">
+        <div class="label">CHECK π WITH BBP</div>
+        <div class="row"><label>Binary digit <input type="number" id="bbpN" min="1" value="1000000"></label></div>
+        <div class="btns"><button class="btn go" id="bbpGo">CHECK</button></div>
+        <div class="hint" id="bbpHint">The BBP formula (1995) works out π's binary digits at any position without the ones before it. We use it to check our server independently.</div>
+        <div class="label" style="margin-top:18px">ANY OF THE 100 TRILLION DIGITS</div>
+        <div class="row"><label>Digit <input type="number" id="trN" min="1" max="100000000000000" value="100000000000000"></label></div>
+        <div class="btns"><button class="btn go" id="trGo">SHOW</button></div>
+        <div class="hint">Straight from Google's record calculation of 100 trillion digits (pi.delivery), checked against our own digits wherever we have them too.</div>
+      </div>
+
       <div class="compute" id="computeCard" hidden>
         <h2><b>π</b> EXPLORER</h2>
         <div class="tag">Chudnovsky · binary splitting · nothing pre-stored</div>
@@ -156,6 +170,7 @@ footer{max-width:1180px;margin:0 auto;padding:20px;color:var(--soft);font-size:1
       <div class="over" id="over"><div class="pi">π</div><div class="st" id="status">Getting ready…</div><div class="bar" id="bar" hidden><i></i></div></div>
       <div class="deep" id="deep"><span id="deepT"></span></div>
       <div class="con" id="con" hidden><span class="box" id="conT"></span></div>
+      <div class="over" id="checkOut" hidden style="pointer-events:auto"></div>
       <div class="tools" id="tools" hidden><button id="replay">REPLAY</button><button id="share">COPY LINK</button></div>
     </div>
   </section>
@@ -167,6 +182,6 @@ footer{max-width:1180px;margin:0 auto;padding:20px;color:var(--soft);font-size:1
   </section>
 </main>
 <footer>π Explorer · Chausima Systems, part of HWL Systems · free and open source (GNU GPL v3). Longer searches need more digits: 8 digits, 6 letters or a big exact drawing can take hundreds of millions.</footer>
-<script src="explorer.js?v=3"></script>
+<script src="explorer.js?v=4"></script>
 </body>
 </html>
